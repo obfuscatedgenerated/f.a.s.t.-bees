@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://doea2x17koiey"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7hgya"]
+
+[node name="World" type="Node3D" unique_id=1720417999]
+
+[node name="Corridor" type="Node" parent="." unique_id=325170408]
+
+[node name="Floor" type="MeshInstance3D" parent="Corridor" unique_id=1301191835]
+transform = Transform3D(10, 0, 0, 0, 0.1, 0, 0, 0, 100, 0, 0, 0)
+mesh = SubResource("BoxMesh_7hgya")
+
+[node name="Ceiling" type="MeshInstance3D" parent="Corridor" unique_id=1602090623]
+transform = Transform3D(10, 0, 0, 0, 0.1, 0, 0, 0, 100, 0, 10, 0)
+mesh = SubResource("BoxMesh_7hgya")
+
+[node name="LWall" type="MeshInstance3D" parent="Corridor" unique_id=2067055710]
+transform = Transform3D(0.1, 0, 0, 0, 10, 0, 0, 0, 100, -5, 5, 0)
+mesh = SubResource("BoxMesh_7hgya")
+
+[node name="RWall" type="MeshInstance3D" parent="Corridor" unique_id=1116956944]
+transform = Transform3D(0.1, 0, 0, 0, 10, 0, 0, 0, 100, 5, 5, 0)
+mesh = SubResource("BoxMesh_7hgya")
