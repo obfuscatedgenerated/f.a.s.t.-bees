@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cpy0wytbhyk7a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7hgya"]
+size = Vector3(10, 10, 1.5)
+
+[node name="ObstacleDespawner" type="Area3D" unique_id=1446676650]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=24697149]
+shape = SubResource("BoxShape3D_7hgya")
+debug_color = Color(2.3102762e-06, 0.67133945, 0.6581917, 1)

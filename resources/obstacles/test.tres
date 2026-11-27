@@ -6,4 +6,5 @@
 [resource]
 script = ExtResource("1_qfynp")
 sprite = ExtResource("2_28roy")
+speed = 200.0
 metadata/_custom_type_script = "uid://cht88q8q1vpnj"

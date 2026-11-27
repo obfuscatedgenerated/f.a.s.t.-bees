@@ -18,7 +18,7 @@ var speedMultiplier : float = 1.0
 func _ready() -> void:
 	if (obstacle == null or possibleObstacles.is_empty()):
 		print("Obstacles not initialised in spawner correctly")
-	areaBounds = Vector2(colliderNode.shape.x, colliderNode.shape.Y) / 2.0
+	areaBounds = Vector2(colliderNode.shape.size.x, colliderNode.shape.size.y) / 2.0
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -33,7 +33,7 @@ func spawn() -> void:
 		print("Obstacles not initialised in spawner correctly: cannot spawn")
 		pass
 	var randomPos : Vector3 = get_random_position_in_area()
-	var randomObstacleIndex : int = randi_range(0, possibleObstacles.size())
+	var randomObstacleIndex : int = randi_range(0, possibleObstacles.size() - 1)
 	var obstacleInstance : Obstacle = obstacle.instantiate()
 	obstacleInstance.obstacleDto = possibleObstacles[randomObstacleIndex]
 	obstaclesNode.add_child(obstacleInstance)

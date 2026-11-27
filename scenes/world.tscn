@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://doea2x17koiey"]
 
+[ext_resource type="PackedScene" uid="uid://deqonokredmj4" path="res://scenes/obstacle_spawner.tscn" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://cpy0wytbhyk7a" path="res://scenes/obstacle_despawner.tscn" id="2_rwgxs"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_7hgya"]
+
+[sub_resource type="Environment" id="Environment_28roy"]
+background_mode = 1
+background_color = Color(0.60081786, 0.53771234, 0, 1)
+volumetric_fog_density = 0.1
 
 [node name="World" type="Node3D" unique_id=1720417999]
 
@@ -9,15 +17,29 @@
 [node name="Floor" type="MeshInstance3D" parent="Corridor" unique_id=1301191835]
 transform = Transform3D(10, 0, 0, 0, 0.1, 0, 0, 0, 100, 0, 0, 0)
 mesh = SubResource("BoxMesh_7hgya")
+metadata/_edit_lock_ = true
 
 [node name="Ceiling" type="MeshInstance3D" parent="Corridor" unique_id=1602090623]
 transform = Transform3D(10, 0, 0, 0, 0.1, 0, 0, 0, 100, 0, 10, 0)
 mesh = SubResource("BoxMesh_7hgya")
+metadata/_edit_lock_ = true
 
 [node name="LWall" type="MeshInstance3D" parent="Corridor" unique_id=2067055710]
 transform = Transform3D(0.1, 0, 0, 0, 10, 0, 0, 0, 100, -5, 5, 0)
 mesh = SubResource("BoxMesh_7hgya")
+metadata/_edit_lock_ = true
 
 [node name="RWall" type="MeshInstance3D" parent="Corridor" unique_id=1116956944]
 transform = Transform3D(0.1, 0, 0, 0, 10, 0, 0, 0, 100, 5, 5, 0)
 mesh = SubResource("BoxMesh_7hgya")
+metadata/_edit_lock_ = true
+
+[node name="ObstacleSpawner" parent="." unique_id=342488868 instance=ExtResource("1_nnsk1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 49.25)
+
+[node name="ObstacleDespawner" parent="." unique_id=1446676650 instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.247, 5, -49.25)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1030569392]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5, -45)
+environment = SubResource("Environment_28roy")

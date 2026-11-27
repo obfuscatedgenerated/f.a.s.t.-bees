@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="F.A.S.T. Bees"
+run/main_scene="uid://doea2x17koiey"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
@@ -18,6 +19,13 @@ config/icon="res://icon.svg"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[layer_names]
+
+3d_physics/layer_1="Corridor"
+3d_physics/layer_2="Obstacles"
+3d_physics/layer_3="Bees"
+3d_physics/layer_4="ObstacleDespawn"
 
 [physics]
 
@@ -27,3 +35,4 @@ window/stretch/aspect="expand"
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+environment/layer_4=""

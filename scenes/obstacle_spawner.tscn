@@ -1,12 +1,20 @@
 [gd_scene format=3 uid="uid://deqonokredmj4"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_vmu65"]
-size = Vector3(10, 10, 1)
+[ext_resource type="Script" uid="uid://bvttrohy544al" path="res://scripts/obstacle_spawner.gd" id="1_vyba0"]
+[ext_resource type="Script" uid="uid://cht88q8q1vpnj" path="res://scripts/obstacleDTO.gd" id="2_gmt3g"]
+[ext_resource type="Resource" uid="uid://bmhcg8xwnbmm1" path="res://resources/obstacles/test.tres" id="3_0ghqo"]
 
-[node name="Area3D" type="Area3D" unique_id=342488868]
+[sub_resource type="BoxShape3D" id="BoxShape3D_vmu65"]
+size = Vector3(10, 10, 1.5)
+
+[node name="ObstacleSpawner" type="Area3D" unique_id=342488868]
+collision_mask = 0
+script = ExtResource("1_vyba0")
+timeBetweenSpawns = 2.0
+possibleObstacles = Array[ExtResource("2_gmt3g")]([ExtResource("3_0ghqo")])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1695756832]
-transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
 shape = SubResource("BoxShape3D_vmu65")
+debug_color = Color(0.8980392, 0, 0.76862746, 1)
 
 [node name="SpawnedObstacles" type="Node" parent="." unique_id=1683681847]
