@@ -7,23 +7,40 @@
 [ext_resource type="Shape3D" uid="uid://bhmgu6hv3gh62" path="res://resources/shapes/floorCollision.tres" id="3_i7141"]
 [ext_resource type="BoxMesh" uid="uid://bcvytvd1nj7o6" path="res://resources/shapes/floor.tres" id="4_4mrxx"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qfnet"]
+albedo_color = Color(0.74566585, 0.55930793, 0.55817777, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4mrxx"]
+albedo_color = Color(0.74509805, 0.56078434, 0.5568628, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i7141"]
+albedo_color = Color(0.95929545, 0.9506888, 0.8870875, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7r4gi"]
+albedo_color = Color(0.64, 0.6112, 0.44799998, 1)
+roughness = 0.8
+
 [sub_resource type="Environment" id="Environment_28roy"]
 background_mode = 1
-background_color = Color(0.60081786, 0.53771234, 0, 1)
-volumetric_fog_density = 0.1
+background_color = Color(0.39, 0.39, 0.39, 1)
+tonemap_mode = 3
+ssao_enabled = true
+volumetric_fog_density = 0.0
 
 [node name="World" type="Node3D" unique_id=1720417999]
 script = ExtResource("1_4wyf3")
 
-[node name="Corridor" type="Node" parent="." unique_id=325170408]
+[node name="Corridor" type="Node3D" parent="." unique_id=1130057828]
 
 [node name="R Wall" type="StaticBody3D" parent="Corridor" unique_id=79150665]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 5, 0)
-metadata/_edit_lock_ = true
 
 [node name="Mesh" type="MeshInstance3D" parent="Corridor/R Wall" unique_id=1226218895]
 mesh = ExtResource("2_qfnet")
-metadata/_edit_lock_ = true
+surface_material_override/0 = SubResource("StandardMaterial3D_qfnet")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Corridor/R Wall" unique_id=586061652]
 shape = ExtResource("3_i7141")
@@ -33,7 +50,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 5, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Corridor/L Wall" unique_id=1116956944]
 mesh = ExtResource("2_qfnet")
-metadata/_edit_lock_ = true
+surface_material_override/0 = SubResource("StandardMaterial3D_4mrxx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Corridor/L Wall" unique_id=1615593728]
 shape = ExtResource("3_i7141")
@@ -42,7 +59,7 @@ shape = ExtResource("3_i7141")
 
 [node name="Mesh" type="MeshInstance3D" parent="Corridor/Floor" unique_id=1906703919]
 mesh = ExtResource("4_4mrxx")
-metadata/_edit_lock_ = true
+surface_material_override/0 = SubResource("StandardMaterial3D_i7141")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Corridor/Floor" unique_id=899565852]
 shape = ExtResource("3_i7141")
@@ -52,7 +69,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Corridor/Cieling" unique_id=1318660573]
 mesh = ExtResource("4_4mrxx")
-metadata/_edit_lock_ = true
+surface_material_override/0 = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Corridor/Cieling" unique_id=1943999013]
 shape = ExtResource("3_i7141")
@@ -69,4 +86,4 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5
 environment = SubResource("Environment_28roy")
 current = true
 fov = 37.849285
-far = 100.0
+far = 500.0
