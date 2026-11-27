@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://c33mkrvv6hgng" path="res://scripts/world.gd" id="1_4wyf3"]
 [ext_resource type="PackedScene" uid="uid://deqonokredmj4" path="res://scenes/obstacle_spawner.tscn" id="1_nnsk1"]
+[ext_resource type="BoxMesh" uid="uid://ba8iqeg6sb28a" path="res://resources/shapes/wall.tres" id="2_qfnet"]
 [ext_resource type="PackedScene" uid="uid://cpy0wytbhyk7a" path="res://scenes/obstacle_despawner.tscn" id="2_rwgxs"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_7hgya"]
+[ext_resource type="Shape3D" uid="uid://bhmgu6hv3gh62" path="res://resources/shapes/floorCollision.tres" id="3_i7141"]
+[ext_resource type="BoxMesh" uid="uid://bcvytvd1nj7o6" path="res://resources/shapes/floor.tres" id="4_4mrxx"]
 
 [sub_resource type="Environment" id="Environment_28roy"]
 background_mode = 1
@@ -16,25 +17,45 @@ script = ExtResource("1_4wyf3")
 
 [node name="Corridor" type="Node" parent="." unique_id=325170408]
 
-[node name="Floor" type="MeshInstance3D" parent="Corridor" unique_id=1301191835]
-transform = Transform3D(10, 0, 0, 0, 0.1, 0, 0, 0, 100, 0, 0, 0)
-mesh = SubResource("BoxMesh_7hgya")
+[node name="R Wall" type="StaticBody3D" parent="Corridor" unique_id=79150665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 5, 0)
 metadata/_edit_lock_ = true
 
-[node name="Ceiling" type="MeshInstance3D" parent="Corridor" unique_id=1602090623]
-transform = Transform3D(10, 0, 0, 0, 0.1, 0, 0, 0, 100, 0, 10, 0)
-mesh = SubResource("BoxMesh_7hgya")
+[node name="Mesh" type="MeshInstance3D" parent="Corridor/R Wall" unique_id=1226218895]
+mesh = ExtResource("2_qfnet")
 metadata/_edit_lock_ = true
 
-[node name="LWall" type="MeshInstance3D" parent="Corridor" unique_id=2067055710]
-transform = Transform3D(0.1, 0, 0, 0, 10, 0, 0, 0, 100, -5, 5, 0)
-mesh = SubResource("BoxMesh_7hgya")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Corridor/R Wall" unique_id=586061652]
+shape = ExtResource("3_i7141")
+
+[node name="L Wall" type="StaticBody3D" parent="Corridor" unique_id=1995057385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Corridor/L Wall" unique_id=1116956944]
+mesh = ExtResource("2_qfnet")
 metadata/_edit_lock_ = true
 
-[node name="RWall" type="MeshInstance3D" parent="Corridor" unique_id=1116956944]
-transform = Transform3D(0.1, 0, 0, 0, 10, 0, 0, 0, 100, 5, 5, 0)
-mesh = SubResource("BoxMesh_7hgya")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Corridor/L Wall" unique_id=1615593728]
+shape = ExtResource("3_i7141")
+
+[node name="Floor" type="StaticBody3D" parent="Corridor" unique_id=1227210476]
+
+[node name="Mesh" type="MeshInstance3D" parent="Corridor/Floor" unique_id=1906703919]
+mesh = ExtResource("4_4mrxx")
 metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Corridor/Floor" unique_id=899565852]
+shape = ExtResource("3_i7141")
+
+[node name="Cieling" type="StaticBody3D" parent="Corridor" unique_id=644903413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Corridor/Cieling" unique_id=1318660573]
+mesh = ExtResource("4_4mrxx")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Corridor/Cieling" unique_id=1943999013]
+shape = ExtResource("3_i7141")
 
 [node name="ObstacleSpawner" parent="." unique_id=342488868 instance=ExtResource("1_nnsk1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 49.25)

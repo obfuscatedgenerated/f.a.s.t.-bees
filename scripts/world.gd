@@ -3,6 +3,9 @@ extends Node3D
 
 @onready var spawnerNode : ObstacleSpawner = $ObstacleSpawner
 
+@export var maxSpeedMultiplier : float = 10.0
+@export var maxSpawnFrequencyMultiplier : float = 10.0
+
 var timer : float = 0.0
 var speedIncreaseConstant : float = 10.0
 var frequencyIncreaseConstant : float = 10.0
@@ -15,7 +18,9 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	timer += delta
-	var addedSpeedMultiplier = roundf(timer / speedIncreaseConstant)
-	var addedFrequencyMultiplier = roundf(timer / frequencyIncreaseConstant)
-	spawnerNode.spawnTimerModifier = 1 + addedFrequencyMultiplier
-	spawnerNode.speedMultiplier = 1 + addedSpeedMultiplier
+	var newSpeedMultiplier = 1 + (timer / speedIncreaseConstant)
+	var newFrequencyMultiplier = 1 + (timer / frequencyIncreaseConstant)
+	if (newSpeedMultiplier < maxSpeedMultiplier):
+		spawnerNode.speedMultiplier = newSpeedMultiplier
+	if (newFrequencyMultiplier < maxSpawnFrequencyMultiplier):
+		spawnerNode.spawnTimerModifier = 1 + newFrequencyMultiplier
