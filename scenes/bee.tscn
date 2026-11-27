@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://g0embxs6wqvu"]
+
+[ext_resource type="Texture2D" uid="uid://bqyyhpc6qup6w" path="res://assets/sprites/bee-placeholder.png" id="1_1q2x0"]
+[ext_resource type="Script" uid="uid://dp1n6emq747b5" path="res://scripts/beeBehaviour.gd" id="1_vie5o"]
+
+[node name="Bee" type="Node2D" unique_id=1803605220]
+script = ExtResource("1_vie5o")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1211080096]
+scale = Vector2(0.0024310898, 0.0024310898)
+texture = ExtResource("1_1q2x0")
