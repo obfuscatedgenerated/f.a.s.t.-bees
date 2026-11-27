@@ -36,6 +36,7 @@ func spawn() -> void:
 	var randomObstacleIndex : int = randi_range(0, possibleObstacles.size() - 1)
 	var obstacleInstance : Obstacle = obstacle.instantiate()
 	obstacleInstance.obstacleDto = possibleObstacles[randomObstacleIndex]
+	obstacleInstance.speedMultiplier = speedMultiplier
 	obstaclesNode.add_child(obstacleInstance)
 
 func get_random_position_in_area() -> Vector3:

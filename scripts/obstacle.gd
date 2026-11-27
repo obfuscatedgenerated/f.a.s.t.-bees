@@ -18,6 +18,8 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	velocity = Vector3(0.0, 0.0, -obstacleDto.speed) * speedMultiplier * delta
+	print("My speed is: %s" % velocity.z)
 	move_and_slide()
+	
