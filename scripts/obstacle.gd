@@ -1,0 +1,22 @@
+class_name  Obstacle
+extends CharacterBody3D
+
+@export var obstacleDto : ObstacleDTO
+
+@onready var spriteNode : Sprite2D = $Sprite3D
+@onready var collisionNode : CollisionShape3D = $CollisionShape3D
+
+var speedMultiplier : float = 1.0
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	if (obstacleDto == null):
+		print("Obstacle not assigned DTO")
+		pass
+	spriteNode.texture = obstacleDto.sprite
+	collisionNode.shape.radius = obstacleDto.colliderSize
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	velocity = Vector3(0.0, 0.0, obstacleDto.speed) * speedMultiplier * delta
