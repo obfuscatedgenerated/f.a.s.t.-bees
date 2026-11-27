@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://deqonokredmj4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7hgya"]
+
+[node name="Obstacle spawner" type="Area3D" unique_id=342488868]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1695756832]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+shape = SubResource("BoxShape3D_7hgya")
