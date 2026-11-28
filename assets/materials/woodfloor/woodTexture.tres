@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://del4njybrt6y6"]
+
+[ext_resource type="Texture2D" uid="uid://btlyty8sg0h0i" path="res://assets/materials/woodfloor/Wood_Herringbone_Tiles_002_basecolor.jpg" id="1_d4qqu"]
+[ext_resource type="Texture2D" uid="uid://dxtvdt81iq2ge" path="res://assets/materials/woodfloor/Wood_Herringbone_Tiles_002_ambientOcclusion.jpg" id="2_b6l10"]
+[ext_resource type="Texture2D" uid="uid://bxbua4ssu25sv" path="res://assets/materials/woodfloor/Wood_Herringbone_Tiles_002_height.png" id="3_8vjn4"]
+[ext_resource type="Texture2D" uid="uid://dpumxyswxg7n7" path="res://assets/materials/woodfloor/Wood_Herringbone_Tiles_002_normal.jpg" id="4_8n3lu"]
+[ext_resource type="Texture2D" uid="uid://bq4s6atd7t7hx" path="res://assets/materials/woodfloor/Wood_Herringbone_Tiles_002_roughness.jpg" id="5_oubff"]
+
+[resource]
+albedo_texture = ExtResource("1_d4qqu")
+metallic_specular = 0.03
+roughness_texture = ExtResource("5_oubff")
+normal_enabled = true
+normal_scale = 4.52
+normal_texture = ExtResource("4_8n3lu")
+ao_enabled = true
+ao_texture = ExtResource("2_b6l10")
+heightmap_enabled = true
+heightmap_texture = ExtResource("3_8vjn4")
+uv1_scale = Vector3(3.2, 10, 1)

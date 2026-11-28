@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c4tokd70voqx0"]
+
+[ext_resource type="Texture2D" uid="uid://cu1k8mxvim7lx" path="res://assets/materials/wall/Wall_Interior_001_basecolor.jpg" id="1_iu0tx"]
+[ext_resource type="Texture2D" uid="uid://cfet5jxwqu84i" path="res://assets/materials/wall/Wall_Interior_001_ambientOcclusion.jpg" id="2_otsu3"]
+[ext_resource type="Texture2D" uid="uid://c7pyn1yan7mj2" path="res://assets/materials/wall/Wall_Interior_001_height.png" id="3_1ld3u"]
+[ext_resource type="Texture2D" uid="uid://jybmpkbpm58k" path="res://assets/materials/wall/Wall_Interior_001_normal.jpg" id="4_01pde"]
+[ext_resource type="Texture2D" uid="uid://veal7n4hgpye" path="res://assets/materials/wall/Wall_Interior_001_roughness.jpg" id="5_frqvd"]
+
+[resource]
+albedo_texture = ExtResource("1_iu0tx")
+roughness_texture = ExtResource("5_frqvd")
+normal_enabled = true
+normal_scale = 5.81
+normal_texture = ExtResource("4_01pde")
+anisotropy_enabled = true
+anisotropy = 0.66
+anisotropy_flowmap = ExtResource("2_otsu3")
+heightmap_enabled = true
+heightmap_texture = ExtResource("3_1ld3u")
+uv1_scale = Vector3(20, 1.9, 10)
+uv1_triplanar_sharpness = 0.06158912

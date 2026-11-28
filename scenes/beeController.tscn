@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b24bel6cd3rv3"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/mousering.png" id="1_ectur"]
+[ext_resource type="Script" uid="uid://nm02lkp06iof" path="res://scripts/beeController.gd" id="2_ectur"]
+
+[node name="BeeSwarm" type="Node2D" unique_id=43146261]
+script = ExtResource("2_ectur")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1010624543]
+texture = ExtResource("1_ectur")
+offset = Vector2(-1.0184937, 0.04574585)
