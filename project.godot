@@ -13,12 +13,16 @@ config_version=5
 config/name="F.A.S.T. Bees"
 run/main_scene="uid://doea2x17koiey"
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="res://icon.svg"
+config/icon="uid://clgc54abaf6gs"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[filesystem]
+
+import/blender/enabled=false
 
 [layer_names]
 

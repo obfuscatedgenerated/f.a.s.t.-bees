@@ -2,6 +2,7 @@ class_name BeeController
 extends Node3D
 
 signal beeDied(aliveBeeCount)
+signal gameOver
 
 @export var camera: Camera3D
 @export var bee_scene: PackedScene
@@ -146,3 +147,5 @@ func _bee_hit(beeID : int) -> void:
 	aliveBeeCount -= 1
 	beeDied.emit(aliveBeeCount)
 	print("GoodBee")
+	if (aliveBeeCount <= 0):
+		gameOver.emit()
