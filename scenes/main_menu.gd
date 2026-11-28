@@ -16,8 +16,6 @@ var is_loading_world: bool = false
 
 
 func _ready() -> void:
-	$VBoxContainer/PlayButton.pressed.connect(_on_play)
-	$VBoxContainer/QuitButton.pressed.connect(_on_quit)
 	download_button.pressed.connect(_on_download_desktop)
 	dismiss_button.pressed.connect(_on_dismiss_desktop_hint)
 	RenderScale.render_scale_changed.connect(_on_render_scale_changed)
@@ -54,6 +52,9 @@ func _on_play() -> void:
 	loading_screen.visible = true
 	ResourceLoader.load_threaded_request(WORLD_SCENE_PATH)
 	set_process(true)
+	
+func _on_help() -> void:
+	get_tree().change_scene_to_file("res://scenes/help.tscn")
 
 func _on_quit() -> void:
 	get_tree().quit()

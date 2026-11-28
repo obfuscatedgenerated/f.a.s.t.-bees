@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://o2xh3duis5ug"]
+
+[ext_resource type="Script" uid="uid://cj514ubwl4hdl" path="res://scenes/help.gd" id="1_50phg"]
+[ext_resource type="FontFile" uid="uid://d1rjetce4vb2m" path="res://assets/fonts/Oh, Beehive!.otf" id="1_ci552"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_50phg"]
+font = ExtResource("1_ci552")
+font_size = 67
+font_color = Color(0.8, 0.62352943, 0.105882354, 1)
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Help" type="Control" unique_id=884715561]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_50phg")
+
+[node name="Title" type="Label" parent="." unique_id=368291498]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -408.0
+offset_right = 408.0
+offset_bottom = 132.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.7176471, 0.5411765, 0.1254902, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "How to play..."
+label_settings = SubResource("LabelSettings_50phg")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_trim_flags = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2129544604]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 135.0
+offset_top = 146.0
+offset_right = -142.0
+offset_bottom = 615.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 24
+text = "You are a swarm of bees attacking an unsuspecting student...
+
+Use your mouse to dodge the obstacles! Bees that are hit will be substracted from your swarm.
+
+Attack Andrei 5 times successfully to win!"
+
+[node name="Button" type="Button" parent="." unique_id=1767370892]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -81.0
+offset_top = -69.0
+offset_right = 84.0
+offset_bottom = -33.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Ok- I mean... bzzz!"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

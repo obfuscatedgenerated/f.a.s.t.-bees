@@ -105,6 +105,10 @@ offset_bottom = 485.0
 layout_mode = 2
 text = "Play"
 
+[node name="HelpButton" type="Button" parent="VBoxContainer" unique_id=1520616063]
+layout_mode = 2
+text = "How to Play"
+
 [node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=846458057]
 layout_mode = 2
 text = "Quit"
@@ -208,3 +212,7 @@ horizontal_alignment = 1
 layout_mode = 2
 max_value = 1.0
 show_percentage = false
+
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play"]
+[connection signal="pressed" from="VBoxContainer/HelpButton" to="." method="_on_help"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit"]
