@@ -7,7 +7,9 @@
 script = ExtResource("1_u8nxd")
 object = ExtResource("1_w86sj")
 objectScale = Vector3(10, 10, 10)
-objectRotDeg = Vector3(0, 180, 0)
+objectBaseRotDeg = Vector3(0, 180, 0)
+objectRandRotDegMinSpeed = Vector3(10, 10, 10)
+objectRandRotDegMaxSpeed = Vector3(35, 35, 35)
 colliderSize = 0.1
 speed = 500.0
 metadata/_custom_type_script = "uid://cht88q8q1vpnj"

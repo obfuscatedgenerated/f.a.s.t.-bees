@@ -7,17 +7,27 @@ extends CharacterBody3D
 @onready var collisionNode : CollisionShape3D = $CollisionShape3D
 
 var speedMultiplier : float = 1.0
+var randRotDeg : Vector3
+var child : Node3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if (obstacleDto == null):
 		print("Obstacle not assigned DTO")
 		pass
-	var child = obstacleDto.object.instantiate()
+		
+	child = obstacleDto.object.instantiate()
 	child.scale = obstacleDto.objectScale
-	child.rotation_degrees = obstacleDto.objectRotDeg
+	child.rotation_degrees = obstacleDto.objectBaseRotDeg
 	objectNode.add_child(child)
 	collisionNode.shape.radius = obstacleDto.colliderSize
+	
+	# choose random rotation speed
+	randRotDeg = Vector3(
+		randf_range(obstacleDto.objectRandRotDegMinSpeed.x, obstacleDto.objectRandRotDegMaxSpeed.x),
+		randf_range(obstacleDto.objectRandRotDegMinSpeed.y, obstacleDto.objectRandRotDegMaxSpeed.y),
+		randf_range(obstacleDto.objectRandRotDegMinSpeed.z, obstacleDto.objectRandRotDegMaxSpeed.z)
+	)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -32,6 +42,9 @@ func _physics_process(delta: float) -> void:
 		
 		if (otherBody is Bee):
 			otherBody.die()
+
+func _process(delta: float) -> void:
+	objectNode.rotation_degrees += randRotDeg * delta
 
 
 func _on_area_entered(area: Area3D) -> void:
