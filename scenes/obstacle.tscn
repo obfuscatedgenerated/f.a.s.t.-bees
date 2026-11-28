@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://dnadf6tp5f8hd"]
 
-[ext_resource type="Texture2D" uid="uid://b55palar5o16" path="res://icon.svg" id="1_7ukg5"]
 [ext_resource type="Script" uid="uid://b8upm4fw22bp4" path="res://scripts/obstacle.gd" id="1_drdry"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_7hgya"]
@@ -11,9 +10,7 @@ collision_layer = 2
 collision_mask = 12
 script = ExtResource("1_drdry")
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1771711665]
-billboard = 1
-texture = ExtResource("1_7ukg5")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1542713273]
 shape = SubResource("SphereShape3D_7hgya")
+
+[node name="Object" type="Node3D" parent="." unique_id=1104924470]

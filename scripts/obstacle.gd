@@ -3,7 +3,7 @@ extends CharacterBody3D
 
 @export var obstacleDto : ObstacleDTO
 
-@onready var spriteNode : Sprite3D = $Sprite3D
+@onready var objectNode : Node3D = $Object
 @onready var collisionNode : CollisionShape3D = $CollisionShape3D
 
 var speedMultiplier : float = 1.0
@@ -13,7 +13,10 @@ func _ready() -> void:
 	if (obstacleDto == null):
 		print("Obstacle not assigned DTO")
 		pass
-	spriteNode.texture = obstacleDto.sprite
+	var child = obstacleDto.object.instantiate()
+	child.scale = obstacleDto.objectScale
+	child.rotation_degrees = obstacleDto.objectRotDeg
+	objectNode.add_child(child)
 	collisionNode.shape.radius = obstacleDto.colliderSize
 
 

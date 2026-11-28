@@ -8,7 +8,9 @@
 [ext_resource type="Shape3D" uid="uid://b3ngdbs4eryfy" path="res://resources/shapes/wallCollision.tres" id="3_w7kh3"]
 [ext_resource type="BoxMesh" uid="uid://bcvytvd1nj7o6" path="res://resources/shapes/floor.tres" id="4_4mrxx"]
 [ext_resource type="Script" uid="uid://nm02lkp06iof" path="res://scripts/beeController.gd" id="7_i7141"]
+[ext_resource type="Script" uid="uid://cht88q8q1vpnj" path="res://scripts/obstacleDTO.gd" id="7_q5onr"]
 [ext_resource type="PackedScene" uid="uid://c4ctxfncw7xto" path="res://scenes/bee.tscn" id="8_4mrxx"]
+[ext_resource type="Resource" uid="uid://bm2l1e4f3mpj8" path="res://resources/obstacles/soup.tres" id="8_jhx03"]
 [ext_resource type="PackedScene" uid="uid://bnwp3b26a208a" path="res://scenes/game_hud.tscn" id="9_7r4gi"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qfnet"]
@@ -82,6 +84,7 @@ shape = ExtResource("3_i7141")
 [node name="ObstacleSpawner" parent="." unique_id=342488868 instance=ExtResource("1_nnsk1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 50)
 timeBetweenSpawns = 2.5
+possibleObstacles = Array[ExtResource("7_q5onr")]([ExtResource("8_jhx03")])
 
 [node name="ObstacleDespawner" parent="." unique_id=1446676650 instance=ExtResource("2_rwgxs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.247, 5, -50)
