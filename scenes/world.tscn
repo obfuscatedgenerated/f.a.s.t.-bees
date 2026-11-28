@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://w03kwox0df20" path="res://assets/materials/woodscurting/Wood_Floor_014_roughness.png" id="13_4kbfs"]
 [ext_resource type="Resource" uid="uid://qife8n8ig6yg" path="res://resources/obstacles/stool.tres" id="13_7t5mc"]
 [ext_resource type="Shader" uid="uid://ddybbry5dwyne" path="res://scenes/vignette.gdshader" id="26_munwf"]
+[ext_resource type="Script" uid="uid://dqjciv5anednq" path="res://scenes/fps_count.gd" id="27_ts3gi"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f17e3"]
 albedo_texture = ExtResource("3_xgqkh")
@@ -120,6 +121,52 @@ fog_depth_end = 130.0
 adjustment_enabled = true
 adjustment_contrast = 1.2
 adjustment_saturation = 1.2
+
+[sub_resource type="Gradient" id="Gradient_munwf"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8aw1e"]
+gradient = SubResource("Gradient_munwf")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2dd1r"]
+emission_shape = 3
+emission_box_extents = Vector3(5, 6, 40)
+direction = Vector3(0, 0, -1)
+spread = 10.0
+initial_velocity_min = 6.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 1.5
+color_ramp = SubResource("GradientTexture1D_8aw1e")
+turbulence_enabled = true
+turbulence_noise_strength = 0.5
+turbulence_influence_min = 0.010000001
+turbulence_influence_max = 0.030000001
+
+[sub_resource type="Gradient" id="Gradient_ts3gi"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_37qwj"]
+gradient = SubResource("Gradient_ts3gi")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0nbtd"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.98, 0.9460267, 0.90160006, 0.41568628)
+albedo_texture = SubResource("GradientTexture2D_37qwj")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_ts3gi"]
+material = SubResource("StandardMaterial3D_0nbtd")
+size = Vector2(0.025, 0.025)
 
 [node name="World" type="Node3D" unique_id=1720417999]
 script = ExtResource("1_4wyf3")
@@ -218,6 +265,17 @@ grow_vertical = 2
 [node name="Game HUD" parent="CanvasLayer" unique_id=822557478 instance=ExtResource("9_7r4gi")]
 size_flags_horizontal = 3
 
+[node name="FPS" type="Label" parent="CanvasLayer" unique_id=1322861120]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.39607844)
+theme_override_font_sizes/font_size = 8
+script = ExtResource("27_ts3gi")
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1082173435]
 environment = SubResource("Environment_2dd1r")
 
@@ -234,6 +292,15 @@ area_range = 20.0
 area_attenuation = 2.302
 area_normalize_energy = false
 area_size = Vector2(1, 128)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1842922260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.77763, 0)
+amount = 300
+lifetime = 8.0
+preprocess = 8.0
+visibility_aabb = AABB(-5, -6, -40, 10, 12, 80)
+process_material = SubResource("ParticleProcessMaterial_2dd1r")
+draw_pass_1 = SubResource("QuadMesh_ts3gi")
 
 [connection signal="beeDied" from="BeeController" to="." method="_on_bee_controller_bee_died"]
 [connection signal="gameOver" from="BeeController" to="." method="gameOver"]

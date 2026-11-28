@@ -2,7 +2,7 @@ extends Node
 
 signal render_scale_changed(new_scale: float)
 
-const MAX_RENDER_HEIGHT: float = 1200.0
+const MAX_RENDER_HEIGHT: float = 1100.0
 
 var current_scale: float = 1.0
 
