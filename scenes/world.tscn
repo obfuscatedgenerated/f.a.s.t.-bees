@@ -105,3 +105,4 @@ far = 500.0
 size_flags_horizontal = 3
 
 [connection signal="beeDied" from="BeeController" to="." method="_on_bee_controller_bee_died"]
+[connection signal="gameOver" from="BeeController" to="." method="gameOver"]

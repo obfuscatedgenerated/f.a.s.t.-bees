@@ -24,6 +24,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	elapsedTime += delta
 	gameUINode.setTimer(elapsedTime)
+	if (elapsedTime >= timeToWin):
+		gameWin()
 	var newSpeedMultiplier = 1 + (elapsedTime / speedIncreaseConstant)
 	var newFrequencyMultiplier = 1 + (elapsedTime / frequencyIncreaseConstant)
 	if (newSpeedMultiplier < maxSpeedMultiplier):
@@ -34,3 +36,9 @@ func _process(delta: float) -> void:
 
 func _on_bee_controller_bee_died(aliveBeeCount) -> void:
 	gameUINode.setBeesRemaining(aliveBeeCount)
+
+func gameWin():
+	pass
+
+func gameOver() -> void:
+	pass # Replace with function body.
