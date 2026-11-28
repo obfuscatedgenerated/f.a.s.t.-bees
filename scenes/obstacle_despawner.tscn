@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cpy0wytbhyk7a"]
 
-[ext_resource type="Script" uid="uid://bfgqdoqmkp1ei" path="res://scenes/obstacle_despawner.gd" id="1_l76yn"]
+[ext_resource type="Script" uid="uid://bfgqdoqmkp1ei" path="res://scripts/obstacle_despawner.gd" id="1_l76yn"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7hgya"]
 size = Vector3(10, 10, 1.5)

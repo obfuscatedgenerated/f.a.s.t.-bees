@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dnadf6tp5f8hd"]
+
+[ext_resource type="Texture2D" uid="uid://b55palar5o16" path="res://icon.svg" id="1_7ukg5"]
+[ext_resource type="Script" uid="uid://b8upm4fw22bp4" path="res://scripts/obstacle.gd" id="1_drdry"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7hgya"]
+
+[node name="Obstacle" type="Area3D" unique_id=362575484]
+collision_layer = 2
+collision_mask = 12
+script = ExtResource("1_drdry")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1542713273]
+shape = SubResource("SphereShape3D_7hgya")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1771711665]
+billboard = 1
+texture = ExtResource("1_7ukg5")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

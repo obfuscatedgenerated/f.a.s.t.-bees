@@ -1,3 +1,4 @@
+class_name BeeController
 extends Node3D
 
 @export var camera: Camera3D
@@ -16,7 +17,7 @@ extends Node3D
 @export var max_speed: float = 12.0
 @export var acceleration: float = 6.0
 
-var bees: Array[Node3D] = []
+var bees: Array[Bee] = []
 var velocities: Array[Vector3] = []
 var wander_offsets: Array[Vector3] = []
 var wander_timers: Array[float] = []
@@ -30,7 +31,9 @@ func _ready() -> void:
 
 	for i in range(bee_count):
 		#instantiate new bees
-		var new_bee = bee_scene.instantiate() as Node3D
+		var new_bee = bee_scene.instantiate() as Bee
+		new_bee.beeID = i
+		new_bee.killBee.connect(_bee_hit)
 		add_child(new_bee)
 		
 		#set them within an area around the cursor
@@ -68,6 +71,9 @@ func _process(delta: float) -> void:
 	#cycle through all bees and buzz them off to previously identified buzz off positions
 	for i in range(bees.size()):
 		var bee = bees[i]
+		
+		if (bee == null):
+			continue
 
 		var new_buzz_spot = mouse_world_position + wander_offsets[i]
 		var new_buzz_direction_v = new_buzz_spot - bee.global_position
@@ -106,6 +112,9 @@ func _get_separation(bee_index: int) -> Vector3:
 		#if is same bee nuh uh!!! buzz off!!!!!!
 		if other_index == bee_index:
 			continue
+			
+		if (bees[other_index] == null):
+			continue
 
 		var offset = bee_position - bees[other_index].global_position
 		var distance = offset.length()
@@ -120,3 +129,13 @@ func _random_disk_offset(radius: float) -> Vector3:
 	var angle = randf() * TAU
 	var distance = sqrt(randf()) * radius
 	return Vector3(cos(angle) * distance, sin(angle) * distance, 0.0)
+	
+func _bee_hit(beeID : int) -> void:
+	if (beeID > bees.size() or beeID < 0):
+		print("Bee ID out of range")
+		return
+	var hitBee : Bee = bees[beeID]
+	hitBee.killBee.disconnect(_bee_hit)
+	hitBee.queue_free()
+	bees[beeID] = null
+	print("GoodBee")

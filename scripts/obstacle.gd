@@ -23,3 +23,21 @@ func _physics_process(delta: float) -> void:
 	# print("My speed is: %s" % velocity.z)
 	move_and_slide()
 	
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		var otherBody = collision.get_collider()
+		
+		if (otherBody is Bee):
+			otherBody.die()
+
+
+func _on_area_entered(area: Area3D) -> void:
+	if (area is ObstacleDespawner):
+		print("Despawning Obstacle")
+		queue_free()
+
+
+func _on_body_entered(body: Node3D) -> void:
+	if (body is Bee):
+		print("Killing Bee")
+		body.die()
