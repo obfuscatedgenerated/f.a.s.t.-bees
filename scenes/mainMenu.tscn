@@ -1,6 +1,24 @@
 [gd_scene format=3 uid="uid://b3jfb3v2112fu"]
 
 [ext_resource type="Script" uid="uid://bkm3ojslv0kl6" path="res://scenes/main_menu.gd" id="1_qkhwq"]
+[ext_resource type="Texture2D" uid="uid://u7tjd0oq3i8k" path="res://assets/sprites/Bee2.png" id="2_3d1i7"]
+[ext_resource type="FontFile" uid="uid://d1rjetce4vb2m" path="res://assets/fonts/Oh, Beehive!.otf" id="2_l7wge"]
+[ext_resource type="FontFile" uid="uid://bbgthhr5wp07e" path="res://assets/fonts/Bee.ttf" id="3_7nrmo"]
+[ext_resource type="Script" uid="uid://dlbjaoxllxt8b" path="res://scenes/splashImage.gd" id="5_7nrmo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3d1i7"]
+font = ExtResource("2_l7wge")
+font_size = 67
+font_color = Color(0.8, 0.62352943, 0.105882354, 1)
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_48ign"]
+font = ExtResource("3_7nrmo")
+font_size = 65
+font_color = Color(1, 0.74509805, 0.25882354, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
 
 [node name="MainMenu" type="Control" unique_id=926150049]
 layout_mode = 3
@@ -11,20 +29,54 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qkhwq")
 
-[node name="Label" type="Label" parent="." unique_id=1010191989]
-layout_mode = 0
-offset_left = 509.0
-offset_top = 96.0
-offset_right = 658.0
-offset_bottom = 228.0
+[node name="Splash" type="Node" parent="." unique_id=525490100]
+
+[node name="FAST" type="Label" parent="Splash" unique_id=1010191989]
+offset_left = 526.0
+offset_top = 65.0
+offset_right = 675.0
+offset_bottom = 197.0
 theme_override_colors/font_color = Color(0.7176471, 0.5411765, 0.1254902, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 32
-text = "F.A.S.T. Bee"
+theme_override_font_sizes/font_size = 50
+text = "F.A.S.T."
+label_settings = SubResource("LabelSettings_3d1i7")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
+
+[node name="Bee" type="Label" parent="Splash" unique_id=397279358]
+offset_left = 512.0
+offset_top = 132.0
+offset_right = 661.0
+offset_bottom = 264.0
+theme_override_colors/font_color = Color(0.7176471, 0.5411765, 0.1254902, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Bee"
+label_settings = SubResource("LabelSettings_48ign")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Splash" unique_id=1515809908]
+light_mask = 524288
+visibility_layer = 524288
+position = Vector2(899.00006, 399.99994)
+rotation = -0.5184784
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_3d1i7")
+script = ExtResource("5_7nrmo")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Splash" unique_id=1519837604]
+light_mask = 524288
+visibility_layer = 524288
+position = Vector2(190.00006, 354.00006)
+rotation = 0.86852914
+scale = Vector2(0.9999998, 0.9999998)
+texture = ExtResource("2_3d1i7")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1739308852]
 layout_mode = 0
