@@ -97,7 +97,7 @@ area_size = Vector2(0.018177032, 127.987015)
 
 [node name="ObstacleSpawner" parent="." unique_id=342488868 instance=ExtResource("1_nnsk1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 50)
-timeBetweenSpawns = 2.5
+timeBetweenSpawns = 0.1
 
 [node name="ObstacleDespawner" parent="." unique_id=1446676650 instance=ExtResource("2_rwgxs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.247, 5, -50)
@@ -107,6 +107,7 @@ script = ExtResource("7_i7141")
 camera = NodePath("../Camera3D")
 bee_scene = ExtResource("8_4mrxx")
 z_plane = -30.0
+max_bee_count = 1
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1030569392]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5, -45)

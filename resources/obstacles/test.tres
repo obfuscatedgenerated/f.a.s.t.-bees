@@ -7,5 +7,5 @@
 script = ExtResource("1_qfynp")
 sprite = ExtResource("2_28roy")
 colliderSize = 0.7
-speed = 500.0
+speed = 1000.0
 metadata/_custom_type_script = "uid://cht88q8q1vpnj"
