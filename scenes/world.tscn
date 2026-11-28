@@ -16,6 +16,7 @@
 [ext_resource type="Material" uid="uid://unqfj61y4bfq" path="res://assets/materials/woodceiling/woodceiling.tres" id="8_jhx03"]
 [ext_resource type="PackedScene" uid="uid://bnwp3b26a208a" path="res://scenes/game_hud.tscn" id="9_7r4gi"]
 [ext_resource type="Resource" uid="uid://bm2l1e4f3mpj8" path="res://resources/obstacles/soup.tres" id="12_dss4m"]
+[ext_resource type="Resource" uid="uid://qife8n8ig6yg" path="res://resources/obstacles/stool.tres" id="13_7t5mc"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_e3hyu"]
 size = Vector3(0.15046386, 0.7782593, 99.98059)
@@ -100,7 +101,7 @@ area_size = Vector2(0.018177032, 127.987015)
 [node name="ObstacleSpawner" parent="." unique_id=342488868 instance=ExtResource("1_nnsk1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 50)
 timeBetweenSpawns = 2.5
-possibleObstacles = Array[ExtResource("7_q5onr")]([ExtResource("12_dss4m")])
+possibleObstacles = Array[ExtResource("7_q5onr")]([ExtResource("12_dss4m"), ExtResource("13_7t5mc")])
 
 [node name="ObstacleDespawner" parent="." unique_id=1446676650 instance=ExtResource("2_rwgxs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.247, 5, -50)

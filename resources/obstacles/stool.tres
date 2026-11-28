@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ObstacleDTO" format=3 uid="uid://qife8n8ig6yg"]
+
+[ext_resource type="PackedScene" uid="uid://b4iw1io5hehcy" path="res://assets/models/stool.glb" id="1_e3pub"]
+[ext_resource type="Script" uid="uid://cht88q8q1vpnj" path="res://scripts/obstacleDTO.gd" id="2_cp75t"]
+
+[resource]
+script = ExtResource("2_cp75t")
+object = ExtResource("1_e3pub")
+objectScale = Vector3(10, 10, 10)
+colliderSize = 0.5
+speed = 500.0
+metadata/_custom_type_script = "uid://cht88q8q1vpnj"

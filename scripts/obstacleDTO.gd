@@ -11,3 +11,4 @@ extends Resource
 
 # TODO accept custom collider shape, cans are vertical!
 # TODO make the fact that scale is only the mesh not collider clearer
+# TODO adapt speed as game goes
