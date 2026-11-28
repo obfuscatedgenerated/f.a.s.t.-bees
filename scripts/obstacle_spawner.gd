@@ -14,12 +14,26 @@ var areaBounds : Vector2
 var spawnTimerModifier : float = 1.0
 var speedMultiplier : float = 1.0
 
+func warm_up_obstacles() -> void:
+	var warmUpInstances : Array[Node3D] = []
+	for obstacleDto in possibleObstacles:
+		var visual : Node3D = obstacleDto.object.instantiate()
+		obstaclesNode.add_child(visual)
+		visual.global_position = global_position
+		warmUpInstances.append(visual)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	for visual in warmUpInstances:
+		visual.queue_free()
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if (obstacle == null or possibleObstacles.is_empty()):
 		print("Obstacles not initialised in spawner correctly")
 		return
 	areaBounds = Vector2(colliderNode.shape.size.x, colliderNode.shape.size.y) / 2
+	
+	warm_up_obstacles()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
