@@ -14,6 +14,10 @@ var speedIncreaseConstant : float = 10.0
 var frequencyIncreaseConstant : float = 10.0
 var aliveBees : int
 
+@onready var scrolling_y : Array[MeshInstance3D] = [$Corridor/Floor/Mesh, $Corridor/Cieling/Mesh]
+@onready var scrolling_x_pos : Array[MeshInstance3D] = [$"Corridor/L Wall/Mesh", $"Corridor/L Wall/ScurtingMesh"]
+@onready var scrolling_x_min : Array[MeshInstance3D] = [$"Corridor/R Wall/Mesh", $"Corridor/R Wall/ScurtingMesh"]
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	gameUINode.setBeesRemaining(beeControlNode.max_bee_count)
@@ -34,6 +38,18 @@ func _process(delta: float) -> void:
 		spawnerNode.speedMultiplier = newSpeedMultiplier
 	if (newFrequencyMultiplier < maxSpawnFrequencyMultiplier):
 		spawnerNode.spawnTimerModifier = 1 + newFrequencyMultiplier
+	
+	for idx in scrolling_x_pos.size():
+		var entry = scrolling_x_pos[idx]
+		entry.get_active_material(0).uv1_offset.x += delta
+	
+	for idx in scrolling_x_min.size():
+		var entry = scrolling_x_min[idx]
+		entry.get_active_material(0).uv1_offset.x -= delta
+	
+	for idx in scrolling_y.size():
+		var entry = scrolling_y[idx]
+		entry.get_active_material(0).uv1_offset.y -= delta
 
 
 func _on_bee_controller_bee_died(aliveBeeCount) -> void:

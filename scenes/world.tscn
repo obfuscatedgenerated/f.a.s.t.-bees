@@ -5,21 +5,79 @@
 [ext_resource type="BoxMesh" uid="uid://ba8iqeg6sb28a" path="res://resources/shapes/wall.tres" id="2_qfnet"]
 [ext_resource type="PackedScene" uid="uid://cpy0wytbhyk7a" path="res://scenes/obstacle_despawner.tscn" id="2_rwgxs"]
 [ext_resource type="Shape3D" uid="uid://bhmgu6hv3gh62" path="res://resources/shapes/floorCollision.tres" id="3_i7141"]
-[ext_resource type="Material" uid="uid://c4tokd70voqx0" path="res://assets/materials/woodwall/woodwall.tres" id="3_q5onr"]
 [ext_resource type="Shape3D" uid="uid://b3ngdbs4eryfy" path="res://resources/shapes/wallCollision.tres" id="3_w7kh3"]
+[ext_resource type="Texture2D" uid="uid://cu1k8mxvim7lx" path="res://assets/materials/wall/Wall_Interior_001_basecolor.jpg" id="3_xgqkh"]
 [ext_resource type="BoxMesh" uid="uid://bcvytvd1nj7o6" path="res://resources/shapes/floor.tres" id="4_4mrxx"]
+[ext_resource type="Texture2D" uid="uid://cfet5jxwqu84i" path="res://assets/materials/wall/Wall_Interior_001_ambientOcclusion.jpg" id="4_munwf"]
 [ext_resource type="Material" uid="uid://del4njybrt6y6" path="res://assets/materials/woodfloor/woodTexture.tres" id="5_e3hyu"]
-[ext_resource type="Material" uid="uid://cgk3mydkjrqc8" path="res://assets/materials/woodscurting/woodscurting.tres" id="5_o8fc1"]
+[ext_resource type="Texture2D" uid="uid://c7pyn1yan7mj2" path="res://assets/materials/wall/Wall_Interior_001_height.png" id="5_ts3gi"]
+[ext_resource type="Texture2D" uid="uid://jybmpkbpm58k" path="res://assets/materials/wall/Wall_Interior_001_normal.jpg" id="6_0nbtd"]
+[ext_resource type="Texture2D" uid="uid://veal7n4hgpye" path="res://assets/materials/wall/Wall_Interior_001_roughness.jpg" id="7_37qwj"]
 [ext_resource type="Script" uid="uid://nm02lkp06iof" path="res://scripts/beeController.gd" id="7_i7141"]
 [ext_resource type="Script" uid="uid://cht88q8q1vpnj" path="res://scripts/obstacleDTO.gd" id="7_q5onr"]
 [ext_resource type="PackedScene" uid="uid://c4ctxfncw7xto" path="res://scenes/bee.tscn" id="8_4mrxx"]
 [ext_resource type="Material" uid="uid://unqfj61y4bfq" path="res://assets/materials/woodceiling/woodceiling.tres" id="8_jhx03"]
 [ext_resource type="PackedScene" uid="uid://bnwp3b26a208a" path="res://scenes/game_hud.tscn" id="9_7r4gi"]
+[ext_resource type="Texture2D" uid="uid://cxu2atm0b6wf2" path="res://assets/materials/woodscurting/Wood_Floor_014_basecolor.png" id="9_navra"]
+[ext_resource type="Texture2D" uid="uid://chtbjx0x2urby" path="res://assets/materials/woodscurting/Wood_Floor_014_ambientOcclusion.png" id="10_luhhm"]
+[ext_resource type="Texture2D" uid="uid://dr6ik1i15gma1" path="res://assets/materials/woodscurting/Wood_Floor_014_height.png" id="11_fh13f"]
 [ext_resource type="Resource" uid="uid://bm2l1e4f3mpj8" path="res://resources/obstacles/soup.tres" id="12_dss4m"]
+[ext_resource type="Texture2D" uid="uid://t32hfek2t75u" path="res://assets/materials/woodscurting/Wood_Floor_014_normal.png" id="12_rup4s"]
+[ext_resource type="Texture2D" uid="uid://w03kwox0df20" path="res://assets/materials/woodscurting/Wood_Floor_014_roughness.png" id="13_4kbfs"]
 [ext_resource type="Resource" uid="uid://qife8n8ig6yg" path="res://resources/obstacles/stool.tres" id="13_7t5mc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f17e3"]
+albedo_texture = ExtResource("3_xgqkh")
+roughness_texture = ExtResource("7_37qwj")
+normal_enabled = true
+normal_scale = 5.81
+normal_texture = ExtResource("6_0nbtd")
+anisotropy_enabled = true
+anisotropy = 0.66
+anisotropy_flowmap = ExtResource("4_munwf")
+heightmap_enabled = true
+heightmap_texture = ExtResource("5_ts3gi")
+uv1_scale = Vector3(20, 1.9, 10)
+uv1_triplanar_sharpness = 0.06158912
 
 [sub_resource type="BoxMesh" id="BoxMesh_e3hyu"]
 size = Vector3(0.15046386, 0.7782593, 99.98059)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x2olw"]
+albedo_texture = ExtResource("9_navra")
+roughness_texture = ExtResource("13_4kbfs")
+normal_enabled = true
+normal_texture = ExtResource("12_rup4s")
+anisotropy_enabled = true
+anisotropy_flowmap = ExtResource("10_luhhm")
+heightmap_enabled = true
+heightmap_texture = ExtResource("11_fh13f")
+uv1_scale = Vector3(500, 2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_817gm"]
+albedo_texture = ExtResource("3_xgqkh")
+roughness_texture = ExtResource("7_37qwj")
+normal_enabled = true
+normal_scale = 5.81
+normal_texture = ExtResource("6_0nbtd")
+anisotropy_enabled = true
+anisotropy = 0.66
+anisotropy_flowmap = ExtResource("4_munwf")
+heightmap_enabled = true
+heightmap_texture = ExtResource("5_ts3gi")
+uv1_scale = Vector3(20, 1.9, 10)
+uv1_triplanar_sharpness = 0.06158912
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ggc52"]
+albedo_texture = ExtResource("9_navra")
+roughness_texture = ExtResource("13_4kbfs")
+normal_enabled = true
+normal_texture = ExtResource("12_rup4s")
+anisotropy_enabled = true
+anisotropy_flowmap = ExtResource("10_luhhm")
+heightmap_enabled = true
+heightmap_texture = ExtResource("11_fh13f")
+uv1_scale = Vector3(500, 2, 1)
 
 [sub_resource type="Environment" id="Environment_28roy"]
 background_mode = 1
@@ -40,7 +98,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 5, 0)
 [node name="Mesh" type="MeshInstance3D" parent="Corridor/R Wall" unique_id=1226218895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025707245, -0.2370243, 0.031169891)
 mesh = ExtResource("2_qfnet")
-surface_material_override/0 = ExtResource("3_q5onr")
+surface_material_override/0 = SubResource("StandardMaterial3D_f17e3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Corridor/R Wall" unique_id=586061652]
 shape = ExtResource("3_w7kh3")
@@ -49,7 +107,7 @@ shape = ExtResource("3_w7kh3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05177641, -4.6621428, -0.003627777)
 visible = false
 mesh = SubResource("BoxMesh_e3hyu")
-surface_material_override/0 = ExtResource("5_o8fc1")
+surface_material_override/0 = SubResource("StandardMaterial3D_x2olw")
 
 [node name="L Wall" type="StaticBody3D" parent="Corridor" unique_id=1995057385]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 5, 0)
@@ -57,7 +115,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 5, 0)
 [node name="Mesh" type="MeshInstance3D" parent="Corridor/L Wall" unique_id=1116956944]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.19039536, 0)
 mesh = ExtResource("2_qfnet")
-surface_material_override/0 = ExtResource("3_q5onr")
+surface_material_override/0 = SubResource("StandardMaterial3D_817gm")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Corridor/L Wall" unique_id=1615593728]
 shape = ExtResource("3_w7kh3")
@@ -66,7 +124,7 @@ shape = ExtResource("3_w7kh3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14319086, -4.6621428, -0.003627777)
 visible = false
 mesh = SubResource("BoxMesh_e3hyu")
-surface_material_override/0 = ExtResource("5_o8fc1")
+surface_material_override/0 = SubResource("StandardMaterial3D_ggc52")
 
 [node name="Floor" type="StaticBody3D" parent="Corridor" unique_id=1227210476]
 
