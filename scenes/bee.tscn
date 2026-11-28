@@ -1,11 +1,29 @@
-[gd_scene format=3 uid="uid://g0embxs6wqvu"]
+[gd_scene format=3 uid="uid://c4ctxfncw7xto"]
 
-[ext_resource type="Texture2D" uid="uid://bqyyhpc6qup6w" path="res://assets/sprites/bee-placeholder.png" id="1_1q2x0"]
-[ext_resource type="Script" uid="uid://dp1n6emq747b5" path="res://scripts/beeBehaviour.gd" id="1_vie5o"]
+[ext_resource type="Texture2D" uid="uid://dhvosf3tj0vrn" path="res://assets/sprites/Bee.png" id="1_1q2x0"]
+[ext_resource type="Texture2D" uid="uid://u7tjd0oq3i8k" path="res://assets/sprites/Bee2.png" id="2_vie5o"]
 
-[node name="Bee" type="Node2D" unique_id=1803605220]
-script = ExtResource("1_vie5o")
+[sub_resource type="SpriteFrames" id="SpriteFrames_bjbqt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1q2x0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_vie5o")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 5.0
+}]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1211080096]
-scale = Vector2(0.0024310898, 0.0024310898)
-texture = ExtResource("1_1q2x0")
+[node name="Bee" type="Node3D" unique_id=2139367813]
+
+[node name="BeeSprite" type="AnimatedSprite3D" parent="." unique_id=512966069]
+transform = Transform3D(0.050768167, 0, 0, 0, 0.050768167, 0, 0, 0, -0.008079961, 0, 0, 0)
+billboard = 1
+sprite_frames = SubResource("SpriteFrames_bjbqt")
+animation = &"fly"
+autoplay = "fly"
+frame_progress = 0.7358155
+speed_scale = 2.0

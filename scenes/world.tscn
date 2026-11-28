@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://cpy0wytbhyk7a" path="res://scenes/obstacle_despawner.tscn" id="2_rwgxs"]
 [ext_resource type="Shape3D" uid="uid://bhmgu6hv3gh62" path="res://resources/shapes/floorCollision.tres" id="3_i7141"]
 [ext_resource type="BoxMesh" uid="uid://bcvytvd1nj7o6" path="res://resources/shapes/floor.tres" id="4_4mrxx"]
+[ext_resource type="Script" uid="uid://nm02lkp06iof" path="res://scripts/beeController.gd" id="7_i7141"]
+[ext_resource type="PackedScene" uid="uid://c4ctxfncw7xto" path="res://scenes/bee.tscn" id="8_4mrxx"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qfnet"]
 albedo_color = Color(0.74566585, 0.55930793, 0.55817777, 1)
@@ -87,3 +89,8 @@ environment = SubResource("Environment_28roy")
 current = true
 fov = 37.849285
 far = 500.0
+
+[node name="BeeController" type="Node3D" parent="." unique_id=266623792 node_paths=PackedStringArray("camera")]
+script = ExtResource("7_i7141")
+camera = NodePath("../Camera3D")
+bee_scene = ExtResource("8_4mrxx")

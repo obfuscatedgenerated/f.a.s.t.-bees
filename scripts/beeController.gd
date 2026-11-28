@@ -1,40 +1,122 @@
-extends Node2D
+extends Node3D
 
-@export var delay = 0.5
-@export var speed = 10
-@export var startBeeCount = 20
-var mouseposition
-var rng = RandomNumberGenerator.new()
-var screenSize
-var beeTexture = load("res://assets/sprites/bee-placeholder.png")
-var beeScene = preload("res://scenes/bee.tscn")
+@export var camera: Camera3D
+@export var bee_scene: PackedScene
 
-# Called when the node enters the scene tree for the first time.
+@export var z_plane: float = -35.0
+@export_range(1, 200) var bee_count: int = 50
+
+@export var swarm_radius: float = 0.4
+@export var wander_change_time: float = 0.5
+@export var separation_radius: float = 0.3
+@export var separation_strength: float = 0.3
+
+@export var base_speed: float = 4
+@export var cursor_speed_boost: float = 8
+@export var max_speed: float = 12.0
+@export var acceleration: float = 6.0
+
+var bees: Array[Node3D] = []
+var velocities: Array[Vector3] = []
+var wander_offsets: Array[Vector3] = []
+var wander_timers: Array[float] = []
+var mouse_world_position = Vector3.ZERO
+var previous_mouse_world_position = Vector3.ZERO
+var mouse_world_speed = 0.0
+
 func _ready() -> void:
-	screenSize = get_viewport_rect().size
-	position = Vector2(screenSize.x / 2, screenSize.y / 2)
-	
-	var newBee = beeScene.instantiate()
-	add_child(newBee)
-	
-	## instantiate bee sprites
-	#for n in range(startBeeCount):
-		##print(screenSize.x, screenSize.y)
-		#var spawnPointX = rng.randf_range(0, screenSize.x)
-		#var spawnPointY = rng.randf_range(0, screenSize.y)
-		#
-		#var new_bee = Sprite2D.new()
-		#new_bee.texture = beeTexture
-		#
-		## set location to random within circle around mouse
-		#new_bee.global_position = Vector2(spawnPointX, spawnPointY)
-		#new_bee.scale = Vector2(0.1, 0.1)
-		##add_child(new_bee)
-		##add_to_group('bees', new_bee)
-		##add_sibling(new_bee)
+	mouse_world_position = _get_mouse_world_position()
+	previous_mouse_world_position = mouse_world_position
+
+	for i in range(bee_count):
+		#instantiate new bees
+		var new_bee = bee_scene.instantiate() as Node3D
+		add_child(new_bee)
+		
+		#set them within an area around the cursor
+		new_bee.global_position = mouse_world_position + _random_disk_offset(swarm_radius)
+		
+		#stor in array to be referenced later
+		bees.append(new_bee)
+		velocities.append(Vector3.ZERO)
+		wander_offsets.append(_random_disk_offset(swarm_radius))
+		wander_timers.append(randf_range(0.0, wander_change_time))
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	mouseposition = get_local_mouse_position()
-	position += mouseposition
+	var new_mouseposition = _get_mouse_world_position()
+	mouse_world_speed = new_mouseposition.distance_to(previous_mouse_world_position) / delta
+	previous_mouse_world_position = new_mouseposition
+	mouse_world_position = new_mouseposition
+
+	#scale max speed based on distance mouse has travelled since last frame
+	var target_speed = minf(
+		base_speed + (mouse_world_speed * cursor_speed_boost),
+		max_speed
+	)
+
+	#give all bees somewhere to buzz off to hwne timer runs out
+	for i in range(bees.size()):
+		wander_timers[i] -= delta
+		if wander_timers[i] <= 0.0:
+			wander_offsets[i] = _random_disk_offset(swarm_radius)
+			wander_timers[i] = randf_range(
+				wander_change_time * 0.5,
+				wander_change_time * 1.5
+			)
+
+	#cycle through all bees and buzz them off to previously identified buzz off positions
+	for i in range(bees.size()):
+		var bee = bees[i]
+
+		var new_buzz_spot = mouse_world_position + wander_offsets[i]
+		var new_buzz_direction_v = new_buzz_spot - bee.global_position
+
+		var max_buzz_speed = Vector3.ZERO
+		if new_buzz_direction_v.length() > 0.01:
+			max_buzz_speed = new_buzz_direction_v.normalized() * target_speed
+
+		var separation = _get_separation(i)
+		max_buzz_speed += separation * separation_strength
+
+		velocities[i] = velocities[i].move_toward(
+			max_buzz_speed,
+			acceleration * delta
+		)
+
+		bee.global_position += velocities[i] * delta
+
+
+func _get_mouse_world_position() -> Vector3:
+	var mouse_position = get_viewport().get_mouse_position()
+	var ray_origin = camera.project_ray_origin(mouse_position)
+	var ray_direction = camera.project_ray_normal(mouse_position)
+	var distance = (z_plane - ray_origin.z) / ray_direction.z
+	var spot = ray_origin + ray_direction * distance
+	spot.z = z_plane
+	return spot
+
+
+func _get_separation(bee_index: int) -> Vector3:
+	#get bee position and check it against other bees position
+	var separation = Vector3.ZERO
+	var bee_position = bees[bee_index].global_position
+
+	for other_index in range(bees.size()):
+		#if is same bee nuh uh!!! buzz off!!!!!!
+		if other_index == bee_index:
+			continue
+
+		var offset = bee_position - bees[other_index].global_position
+		var distance = offset.length()
+
+		if distance < separation_radius:
+			separation += offset.normalized() * (1.0 - distance / separation_radius)
+
+	return separation
+
+
+func _random_disk_offset(radius: float) -> Vector3:
+	var angle = randf() * TAU
+	var distance = sqrt(randf()) * radius
+	return Vector3(cos(angle) * distance, sin(angle) * distance, 0.0)
