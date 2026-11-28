@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cgk3mydkjrqc8"]
+
+[ext_resource type="Texture2D" uid="uid://cxu2atm0b6wf2" path="res://assets/materials/woodscurting/Wood_Floor_014_basecolor.png" id="1_3h3gb"]
+[ext_resource type="Texture2D" uid="uid://chtbjx0x2urby" path="res://assets/materials/woodscurting/Wood_Floor_014_ambientOcclusion.png" id="2_8ktre"]
+[ext_resource type="Texture2D" uid="uid://dr6ik1i15gma1" path="res://assets/materials/woodscurting/Wood_Floor_014_height.png" id="3_6ba4r"]
+[ext_resource type="Texture2D" uid="uid://t32hfek2t75u" path="res://assets/materials/woodscurting/Wood_Floor_014_normal.png" id="4_8vo5n"]
+[ext_resource type="Texture2D" uid="uid://w03kwox0df20" path="res://assets/materials/woodscurting/Wood_Floor_014_roughness.png" id="5_dhgff"]
+
+[resource]
+albedo_texture = ExtResource("1_3h3gb")
+roughness_texture = ExtResource("5_dhgff")
+normal_enabled = true
+normal_texture = ExtResource("4_8vo5n")
+anisotropy_enabled = true
+anisotropy_flowmap = ExtResource("2_8ktre")
+heightmap_enabled = true
+heightmap_texture = ExtResource("3_6ba4r")
+uv1_scale = Vector3(500, 2, 1)

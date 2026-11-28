@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://unqfj61y4bfq"]
+
+[ext_resource type="Texture2D" uid="uid://cohuvp76wr558" path="res://assets/materials/woodceiling/Ceiling_Drop_Tiles_001_basecolor.jpg" id="1_hawau"]
+[ext_resource type="Texture2D" uid="uid://b8ei15xpfbkc" path="res://assets/materials/woodceiling/Ceiling_Drop_Tiles_001_ambientOcclusion.jpg" id="2_yuwxf"]
+[ext_resource type="Texture2D" uid="uid://b4myw4eunxt12" path="res://assets/materials/woodceiling/Ceiling_Drop_Tiles_001_height.png" id="3_8e04m"]
+[ext_resource type="Texture2D" uid="uid://dwgc3vfbto3t" path="res://assets/materials/woodceiling/Ceiling_Drop_Tiles_001_normal.jpg" id="4_0egu4"]
+[ext_resource type="Texture2D" uid="uid://bjc3b7wl3jhk8" path="res://assets/materials/woodceiling/Ceiling_Drop_Tiles_001_roughness.jpg" id="5_b62iu"]
+
+[resource]
+albedo_texture = ExtResource("1_hawau")
+roughness_texture = ExtResource("5_b62iu")
+normal_enabled = true
+normal_texture = ExtResource("4_0egu4")
+anisotropy_enabled = true
+ao_enabled = true
+ao_texture = ExtResource("2_yuwxf")
+heightmap_enabled = true
+heightmap_texture = ExtResource("3_8e04m")
+uv1_scale = Vector3(3.28, 20.2, 1)

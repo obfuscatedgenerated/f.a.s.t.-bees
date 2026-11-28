@@ -11,12 +11,13 @@ config_version=5
 [application]
 
 config/name="F.A.S.T. Bees"
-run/main_scene="uid://doea2x17koiey"
+run/main_scene="uid://b3jfb3v2112fu"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="uid://clgc54abaf6gs"
 
 [display]
 
+window/size/resizable=false
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -39,4 +40,5 @@ import/blender/enabled=false
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+environment/defaults/default_clear_color=Color(1, 0.99215686, 0.8509804, 1)
 environment/layer_4=""
