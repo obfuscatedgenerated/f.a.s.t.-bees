@@ -1,6 +1,7 @@
 extends Control
 
 const SETTINGS_PATH: String = "user://settings.cfg"
+const WORLD_SCENE_PATH: String = "res://scenes/world.tscn"
 
 @export var desktop_download_url: String = "https://jolliepete.itch.io/fast-bees"
 
@@ -8,6 +9,10 @@ const SETTINGS_PATH: String = "user://settings.cfg"
 @onready var desktop_hint: PanelContainer = $DesktopHint
 @onready var download_button: Button = $DesktopHint/Content/Buttons/DownloadButton
 @onready var dismiss_button: Button = $DesktopHint/Content/Buttons/DismissButton
+@onready var loading_screen: CanvasLayer = $LoadingScreen
+@onready var loading_progress_bar: ProgressBar = $LoadingScreen/Content/ProgressBar
+
+var is_loading_world: bool = false
 
 
 func _ready() -> void:
@@ -20,9 +25,35 @@ func _ready() -> void:
 
 	download_button.visible = desktop_download_url != ""
 	desktop_hint.visible = _should_show_desktop_hint()
+	loading_screen.visible = false
+	set_process(false)
+
+func _process(_delta: float) -> void:
+	var progress: Array = []
+	var load_status := ResourceLoader.load_threaded_get_status(WORLD_SCENE_PATH, progress)
+
+	match load_status:
+		ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			loading_progress_bar.value = progress[0]
+		ResourceLoader.THREAD_LOAD_LOADED:
+			set_process(false)
+			loading_progress_bar.value = 1.0
+			var world_scene := ResourceLoader.load_threaded_get(WORLD_SCENE_PATH) as PackedScene
+			get_tree().change_scene_to_packed(world_scene)
+		ResourceLoader.THREAD_LOAD_FAILED, ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			set_process(false)
+			push_error("Failed to load world scene: %s" % WORLD_SCENE_PATH)
+			loading_screen.visible = false
+			is_loading_world = false
 
 func _on_play() -> void:
-	get_tree().change_scene_to_file("res://scenes/world.tscn")
+	if is_loading_world:
+		return
+	is_loading_world = true
+	loading_progress_bar.value = 0.0
+	loading_screen.visible = true
+	ResourceLoader.load_threaded_request(WORLD_SCENE_PATH)
+	set_process(true)
 
 func _on_quit() -> void:
 	get_tree().quit()
