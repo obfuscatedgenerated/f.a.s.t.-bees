@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bsd5et6jib8dm"]
+
+[ext_resource type="Texture2D" uid="uid://bq3qn7kttimkm" path="res://assets/sprites/andrei.png" id="1_cnu5t"]
+[ext_resource type="Texture2D" uid="uid://5rv45ih8d1fw" path="res://assets/sprites/headline.png" id="2_cnu5t"]
+
+[node name="GameWin" type="Control" unique_id=2108363995]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=256904807]
+z_index = -1
+custom_minimum_size = Vector2(0, 174)
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("1_cnu5t")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1633952745]
+custom_maximum_size = Vector2(1150, -1)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_cnu5t")
+stretch_mode = 5
