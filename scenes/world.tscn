@@ -5,6 +5,7 @@
 [ext_resource type="BoxMesh" uid="uid://ba8iqeg6sb28a" path="res://resources/shapes/wall.tres" id="2_qfnet"]
 [ext_resource type="PackedScene" uid="uid://cpy0wytbhyk7a" path="res://scenes/obstacle_despawner.tscn" id="2_rwgxs"]
 [ext_resource type="Shape3D" uid="uid://bhmgu6hv3gh62" path="res://resources/shapes/floorCollision.tres" id="3_i7141"]
+[ext_resource type="Shape3D" uid="uid://b3ngdbs4eryfy" path="res://resources/shapes/wallCollision.tres" id="3_w7kh3"]
 [ext_resource type="BoxMesh" uid="uid://bcvytvd1nj7o6" path="res://resources/shapes/floor.tres" id="4_4mrxx"]
 [ext_resource type="Script" uid="uid://nm02lkp06iof" path="res://scripts/beeController.gd" id="7_i7141"]
 [ext_resource type="PackedScene" uid="uid://c4ctxfncw7xto" path="res://scenes/bee.tscn" id="8_4mrxx"]
@@ -47,7 +48,7 @@ mesh = ExtResource("2_qfnet")
 surface_material_override/0 = SubResource("StandardMaterial3D_qfnet")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Corridor/R Wall" unique_id=586061652]
-shape = ExtResource("3_i7141")
+shape = ExtResource("3_w7kh3")
 
 [node name="L Wall" type="StaticBody3D" parent="Corridor" unique_id=1995057385]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 5, 0)
@@ -57,7 +58,7 @@ mesh = ExtResource("2_qfnet")
 surface_material_override/0 = SubResource("StandardMaterial3D_4mrxx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Corridor/L Wall" unique_id=1615593728]
-shape = ExtResource("3_i7141")
+shape = ExtResource("3_w7kh3")
 
 [node name="Floor" type="StaticBody3D" parent="Corridor" unique_id=1227210476]
 
@@ -89,6 +90,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.247, 5, -50)
 script = ExtResource("7_i7141")
 camera = NodePath("../Camera3D")
 bee_scene = ExtResource("8_4mrxx")
+z_plane = -30.0
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1030569392]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5, -45)

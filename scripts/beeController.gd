@@ -50,7 +50,7 @@ func _ready() -> void:
 		wander_timers.append(randf_range(0.0, wander_change_time))
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var new_mouseposition = _get_mouse_world_position()
 	mouse_world_speed = new_mouseposition.distance_to(previous_mouse_world_position) / delta
 	previous_mouse_world_position = new_mouseposition
@@ -94,7 +94,8 @@ func _process(delta: float) -> void:
 			acceleration * delta
 		)
 
-		bee.global_position += velocities[i] * delta
+		bee.moveBee(velocities[i])
+		velocities[i] = bee.velocity
 
 
 func _get_mouse_world_position() -> Vector3:
@@ -135,12 +136,13 @@ func _random_disk_offset(radius: float) -> Vector3:
 	return Vector3(cos(angle) * distance, sin(angle) * distance, 0.0)
 	
 func _bee_hit(beeID : int) -> void:
-	if (beeID > bees.size() or beeID < 0):
+	if (beeID >= bees.size() or beeID < 0):
 		print("Bee ID out of range")
 		return
 	var hitBee : Bee = bees[beeID]
 	hitBee.killBee.disconnect(_bee_hit)
 	hitBee.queue_free()
 	bees[beeID] = null
-	beeDied.emit(--aliveBeeCount)
+	aliveBeeCount -= 1
+	beeDied.emit(aliveBeeCount)
 	print("GoodBee")
