@@ -27,6 +27,9 @@
 [ext_resource type="Resource" uid="uid://qife8n8ig6yg" path="res://resources/obstacles/stool.tres" id="13_7t5mc"]
 [ext_resource type="Shader" uid="uid://ddybbry5dwyne" path="res://scenes/vignette.gdshader" id="26_munwf"]
 [ext_resource type="Script" uid="uid://dqjciv5anednq" path="res://scenes/fps_count.gd" id="27_ts3gi"]
+[ext_resource type="Environment" uid="uid://cuo3hxw6ero83" path="res://resources/world_env_desktop.tres" id="28_0nbtd"]
+[ext_resource type="Script" uid="uid://d1kdkxt3cbud4" path="res://scenes/env_compat.gd" id="29_37qwj"]
+[ext_resource type="Environment" uid="uid://crmgtpkd2rnfd" path="res://resources/world_env_web.tres" id="30_navra"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f17e3"]
 albedo_texture = ExtResource("3_xgqkh")
@@ -93,34 +96,6 @@ shader_parameter/vignette_strength = 0.6
 shader_parameter/vignette_radius = 0.8
 shader_parameter/vignette_softness = 0.5
 shader_parameter/vignette_color = Color(0.15, 0.08, 0, 1)
-
-[sub_resource type="Environment" id="Environment_2dd1r"]
-background_color = Color(0.11764706, 0.11764706, 0.13333334, 1)
-ambient_light_source = 2
-ambient_light_color = Color(0.61866313, 0.59266585, 0.519232, 1)
-ambient_light_energy = 0.34
-reflected_light_source = 1
-tonemap_mode = 3
-tonemap_exposure = 1.2
-ssao_enabled = true
-glow_enabled = true
-glow_levels/2 = 0.2
-glow_levels/4 = 0.6
-glow_levels/5 = 0.6
-glow_levels/6 = 0.3
-glow_normalized = true
-glow_intensity = 2.23
-glow_strength = 0.87
-glow_bloom = 0.62
-fog_enabled = true
-fog_mode = 1
-fog_light_color = Color(0.18016103, 0.1801616, 0.19689944, 1)
-fog_density = 0.7629
-fog_depth_begin = 29.0
-fog_depth_end = 130.0
-adjustment_enabled = true
-adjustment_contrast = 1.2
-adjustment_saturation = 1.2
 
 [sub_resource type="Gradient" id="Gradient_munwf"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -276,8 +251,12 @@ theme_override_colors/font_color = Color(1, 1, 1, 0.39607844)
 theme_override_font_sizes/font_size = 8
 script = ExtResource("27_ts3gi")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1082173435]
-environment = SubResource("Environment_2dd1r")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1082173435 node_paths=PackedStringArray("dust_particles", "camera")]
+environment = ExtResource("28_0nbtd")
+script = ExtResource("29_37qwj")
+web_environment = ExtResource("30_navra")
+dust_particles = NodePath("../GPUParticles3D")
+camera = NodePath("../Camera3D")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=418881341]
 transform = Transform3D(1, 0, 0, 0, -0.81509835, 0.57932264, 0, -0.57932264, -0.81509835, 0, 8.552454, -43.5381)
