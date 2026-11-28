@@ -20,6 +20,8 @@ func _ready() -> void:
 	child.scale = obstacleDto.objectScale
 	child.rotation_degrees = obstacleDto.objectBaseRotDeg
 	objectNode.add_child(child)
+	
+	collisionNode.shape = collisionNode.shape.duplicate()
 	collisionNode.shape.radius = obstacleDto.colliderSize
 	
 	# choose random rotation speed
