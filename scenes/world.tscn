@@ -79,12 +79,23 @@ heightmap_enabled = true
 heightmap_texture = ExtResource("11_fh13f")
 uv1_scale = Vector3(500, 2, 1)
 
-[sub_resource type="Environment" id="Environment_28roy"]
-background_mode = 1
-background_color = Color(0.39, 0.39, 0.39, 1)
+[sub_resource type="Environment" id="Environment_2dd1r"]
+background_color = Color(0.11764706, 0.11764706, 0.13333334, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.61866313, 0.59266585, 0.519232, 1)
+ambient_light_energy = 0.34
+reflected_light_source = 1
 tonemap_mode = 3
-ssao_enabled = true
-volumetric_fog_density = 0.0
+tonemap_exposure = 1.2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.18016103, 0.1801616, 0.19689944, 1)
+fog_density = 0.7629
+fog_depth_begin = 29.0
+fog_depth_end = 130.0
+adjustment_enabled = true
+adjustment_contrast = 1.2
+adjustment_saturation = 1.2
 
 [node name="World" type="Node3D" unique_id=1720417999]
 script = ExtResource("1_4wyf3")
@@ -97,6 +108,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 5, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Corridor/R Wall" unique_id=1226218895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025707245, -0.2370243, 0.031169891)
+cast_shadow = 0
 mesh = ExtResource("2_qfnet")
 surface_material_override/0 = SubResource("StandardMaterial3D_f17e3")
 
@@ -114,6 +126,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 5, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Corridor/L Wall" unique_id=1116956944]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.19039536, 0)
+cast_shadow = 0
 mesh = ExtResource("2_qfnet")
 surface_material_override/0 = SubResource("StandardMaterial3D_817gm")
 
@@ -129,6 +142,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_ggc52")
 [node name="Floor" type="StaticBody3D" parent="Corridor" unique_id=1227210476]
 
 [node name="Mesh" type="MeshInstance3D" parent="Corridor/Floor" unique_id=1906703919]
+cast_shadow = 0
 mesh = ExtResource("4_4mrxx")
 surface_material_override/0 = ExtResource("5_e3hyu")
 
@@ -140,21 +154,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Corridor/Cieling" unique_id=1318660573]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21888351, 0.33729935, -0.30136204)
+cast_shadow = 0
 mesh = ExtResource("4_4mrxx")
 surface_material_override/0 = ExtResource("8_jhx03")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Corridor/Cieling" unique_id=1943999013]
 shape = ExtResource("3_i7141")
-
-[node name="OmniLight3D" type="AreaLight3D" parent="Corridor" unique_id=1879394718]
-transform = Transform3D(1, 0, 0, 0, 0.0009802133, 0.9999996, 0, -0.9999996, 0.0009802133, 0, 10.058473, 6.5685005)
-light_energy = 16.805
-light_indirect_energy = 4.94
-light_volumetric_fog_energy = 1.455
-light_size = 0.671
-light_specular = 5.292
-area_range = 22.899
-area_size = Vector2(0.018177032, 127.987015)
 
 [node name="ObstacleSpawner" parent="." unique_id=342488868 instance=ExtResource("1_nnsk1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 50)
@@ -172,7 +177,6 @@ z_plane = -30.0
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1030569392]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5, -45)
-environment = SubResource("Environment_28roy")
 current = true
 fov = 37.849285
 far = 500.0
@@ -181,6 +185,23 @@ far = 500.0
 
 [node name="Game HUD" parent="CanvasLayer" unique_id=822557478 instance=ExtResource("9_7r4gi")]
 size_flags_horizontal = 3
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1082173435]
+environment = SubResource("Environment_2dd1r")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=418881341]
+transform = Transform3D(1, 0, 0, 0, -0.81509835, 0.57932264, 0, -0.57932264, -0.81509835, 0, 8.552454, -43.5381)
+light_energy = 0.155
+light_indirect_energy = 0.0
+light_specular = 0.2
+shadow_enabled = true
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=1299570905]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 9.557567, 0)
+area_range = 20.0
+area_attenuation = 2.302
+area_normalize_energy = false
+area_size = Vector2(1, 128)
 
 [connection signal="beeDied" from="BeeController" to="." method="_on_bee_controller_bee_died"]
 [connection signal="gameOver" from="BeeController" to="." method="gameOver"]
