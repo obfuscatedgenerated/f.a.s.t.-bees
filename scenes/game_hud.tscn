@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bnwp3b26a208a"]
+
+[ext_resource type="Script" uid="uid://d074sitpiq08b" path="res://scripts/game_hud.gd" id="1_n64bn"]
+[ext_resource type="FontFile" uid="uid://d1rjetce4vb2m" path="res://assets/fonts/Oh, Beehive!.otf" id="2_n64bn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dho0j"]
+font = ExtResource("2_n64bn")
+font_size = 32
+
+[sub_resource type="GDScript" id="GDScript_n64bn"]
+script/source = "extends ProgressBar
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="Game HUD" type="MarginContainer" unique_id=822557478]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+script = ExtResource("1_n64bn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1707387756]
+layout_mode = 2
+alignment = 1
+
+[node name="BeeCount" type="Label" parent="VBoxContainer" unique_id=379254389]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Bees Remaining: "
+label_settings = SubResource("LabelSettings_dho0j")
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=959076459]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Timer" type="ProgressBar" parent="VBoxContainer" unique_id=1943138988]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_vertical = 4
+show_percentage = false
+script = SubResource("GDScript_n64bn")
+
+[node name="Label" type="Label" parent="VBoxContainer/Timer" unique_id=1261785720]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Time Left: "

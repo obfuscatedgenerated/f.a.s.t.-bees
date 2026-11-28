@@ -2,25 +2,35 @@ class_name WorldManager
 extends Node3D
 
 @onready var spawnerNode : ObstacleSpawner = $ObstacleSpawner
+@onready var gameUINode : UIViewModel = $"CanvasLayer/Game HUD"
+@onready var beeControlNode : BeeController = $"BeeController"
 
 @export var maxSpeedMultiplier : float = 10.0
 @export var maxSpawnFrequencyMultiplier : float = 10.0
+@export var timeToWin : float
 
-var timer : float = 0.0
+var elapsedTime : float = 0.0
 var speedIncreaseConstant : float = 10.0
 var frequencyIncreaseConstant : float = 10.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	gameUINode.setBeesRemaining(beeControlNode.max_bee_count)
+	gameUINode.setTimer(0.0)
+	gameUINode.setMaxTime(timeToWin)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	timer += delta
-	var newSpeedMultiplier = 1 + (timer / speedIncreaseConstant)
-	var newFrequencyMultiplier = 1 + (timer / frequencyIncreaseConstant)
+	elapsedTime += delta
+	gameUINode.setTimer(elapsedTime)
+	var newSpeedMultiplier = 1 + (elapsedTime / speedIncreaseConstant)
+	var newFrequencyMultiplier = 1 + (elapsedTime / frequencyIncreaseConstant)
 	if (newSpeedMultiplier < maxSpeedMultiplier):
 		spawnerNode.speedMultiplier = newSpeedMultiplier
 	if (newFrequencyMultiplier < maxSpawnFrequencyMultiplier):
 		spawnerNode.spawnTimerModifier = 1 + newFrequencyMultiplier
+
+
+func _on_bee_controller_bee_died(aliveBeeCount) -> void:
+	gameUINode.setBeesRemaining(aliveBeeCount)

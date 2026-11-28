@@ -1,11 +1,13 @@
 class_name BeeController
 extends Node3D
 
+signal beeDied(aliveBeeCount)
+
 @export var camera: Camera3D
 @export var bee_scene: PackedScene
 
 @export var z_plane: float = -35.0
-@export_range(1, 200) var bee_count: int = 50
+@export_range(1, 200) var max_bee_count: int = 50
 
 @export var swarm_radius: float = 0.4
 @export var wander_change_time: float = 0.5
@@ -18,6 +20,7 @@ extends Node3D
 @export var acceleration: float = 6.0
 
 var bees: Array[Bee] = []
+var aliveBeeCount : int
 var velocities: Array[Vector3] = []
 var wander_offsets: Array[Vector3] = []
 var wander_timers: Array[float] = []
@@ -28,8 +31,9 @@ var mouse_world_speed = 0.0
 func _ready() -> void:
 	mouse_world_position = _get_mouse_world_position()
 	previous_mouse_world_position = mouse_world_position
+	aliveBeeCount = max_bee_count
 
-	for i in range(bee_count):
+	for i in range(max_bee_count):
 		#instantiate new bees
 		var new_bee = bee_scene.instantiate() as Bee
 		new_bee.beeID = i
@@ -138,4 +142,5 @@ func _bee_hit(beeID : int) -> void:
 	hitBee.killBee.disconnect(_bee_hit)
 	hitBee.queue_free()
 	bees[beeID] = null
+	beeDied.emit(--aliveBeeCount)
 	print("GoodBee")
