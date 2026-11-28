@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://t32hfek2t75u" path="res://assets/materials/woodscurting/Wood_Floor_014_normal.png" id="12_rup4s"]
 [ext_resource type="Texture2D" uid="uid://w03kwox0df20" path="res://assets/materials/woodscurting/Wood_Floor_014_roughness.png" id="13_4kbfs"]
 [ext_resource type="Resource" uid="uid://qife8n8ig6yg" path="res://resources/obstacles/stool.tres" id="13_7t5mc"]
+[ext_resource type="Shader" uid="uid://ddybbry5dwyne" path="res://scenes/vignette.gdshader" id="26_munwf"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f17e3"]
 albedo_texture = ExtResource("3_xgqkh")
@@ -79,6 +80,13 @@ heightmap_enabled = true
 heightmap_texture = ExtResource("11_fh13f")
 uv1_scale = Vector3(500, 2, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ts3gi"]
+shader = ExtResource("26_munwf")
+shader_parameter/vignette_strength = 0.6
+shader_parameter/vignette_radius = 0.8
+shader_parameter/vignette_softness = 0.5
+shader_parameter/vignette_color = Color(0.15, 0.08, 0, 1)
+
 [sub_resource type="Environment" id="Environment_2dd1r"]
 background_color = Color(0.11764706, 0.11764706, 0.13333334, 1)
 ambient_light_source = 2
@@ -87,6 +95,15 @@ ambient_light_energy = 0.34
 reflected_light_source = 1
 tonemap_mode = 3
 tonemap_exposure = 1.2
+glow_enabled = true
+glow_levels/2 = 0.2
+glow_levels/4 = 0.6
+glow_levels/5 = 0.6
+glow_levels/6 = 0.3
+glow_normalized = true
+glow_intensity = 2.23
+glow_strength = 0.87
+glow_bloom = 0.62
 fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.18016103, 0.1801616, 0.19689944, 1)
@@ -182,6 +199,14 @@ fov = 37.849285
 far = 500.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1222716364]
+
+[node name="Vignette" type="ColorRect" parent="CanvasLayer" unique_id=403001029]
+material = SubResource("ShaderMaterial_ts3gi")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Game HUD" parent="CanvasLayer" unique_id=822557478 instance=ExtResource("9_7r4gi")]
 size_flags_horizontal = 3

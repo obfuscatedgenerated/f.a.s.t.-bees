@@ -28,6 +28,7 @@ script = ExtResource("1_ogg2i")
 
 [node name="BeeSprite" type="AnimatedSprite3D" parent="." unique_id=512966069]
 transform = Transform3D(0.050768167, 0, 0, 0, 0.050768167, 0, 0, 0, -0.008079961, 0, 0, 0)
+modulate = Color(0.6748142, 0.67481476, 0.67481434, 1)
 sprite_frames = SubResource("SpriteFrames_bjbqt")
 animation = &"fly"
 autoplay = "fly"
