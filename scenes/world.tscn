@@ -27,8 +27,12 @@
 [ext_resource type="Resource" uid="uid://qife8n8ig6yg" path="res://resources/obstacles/stool.tres" id="13_7t5mc"]
 [ext_resource type="AudioStream" uid="uid://c1xvesrrybp7c" path="res://assets/sounds/small_swarm.ogg" id="25_fh13f"]
 [ext_resource type="AudioStream" uid="uid://c8u05rdlfbnce" path="res://assets/sounds/large_swarm.ogg" id="25_luhhm"]
+[ext_resource type="Shader" uid="uid://ddybbry5dwyne" path="res://scripts/vignette.gdshader" id="26_munwf"]
 [ext_resource type="AudioStream" uid="uid://cbvt1c5nrwbfj" path="res://assets/sounds/death.wav" id="27_rup4s"]
+[ext_resource type="Script" uid="uid://dqjciv5anednq" path="res://scripts/fps_count.gd" id="27_ts3gi"]
 [ext_resource type="Environment" uid="uid://cuo3hxw6ero83" path="res://resources/world_env_desktop.tres" id="28_0nbtd"]
+[ext_resource type="Script" uid="uid://d1kdkxt3cbud4" path="res://scripts/env_compat.gd" id="29_37qwj"]
+[ext_resource type="Environment" uid="uid://crmgtpkd2rnfd" path="res://resources/world_env_web.tres" id="30_navra"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f17e3"]
 albedo_texture = ExtResource("3_xgqkh")
@@ -96,6 +100,11 @@ dof_blur_far_transition = 40.0
 dof_blur_amount = 0.05
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ts3gi"]
+shader = ExtResource("26_munwf")
+shader_parameter/vignette_strength = 0.6
+shader_parameter/vignette_radius = 0.8
+shader_parameter/vignette_softness = 0.5
+shader_parameter/vignette_color = Color(0.15, 0.08, 0, 1)
 
 [sub_resource type="Gradient" id="Gradient_munwf"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -246,7 +255,6 @@ fov = 37.849285
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1222716364]
 
 [node name="Vignette" type="ColorRect" parent="CanvasLayer" unique_id=403001029]
-visible = false
 material = SubResource("ShaderMaterial_ts3gi")
 anchors_preset = 15
 anchor_right = 1.0
@@ -258,7 +266,6 @@ grow_vertical = 2
 size_flags_horizontal = 3
 
 [node name="FPS" type="Label" parent="CanvasLayer" unique_id=1322861120]
-visible = false
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -267,9 +274,14 @@ offset_bottom = 23.0
 grow_horizontal = 0
 theme_override_colors/font_color = Color(1, 1, 1, 0.39607844)
 theme_override_font_sizes/font_size = 8
+script = ExtResource("27_ts3gi")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1082173435]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1082173435 node_paths=PackedStringArray("dust_particles", "camera")]
 environment = ExtResource("28_0nbtd")
+script = ExtResource("29_37qwj")
+web_environment = ExtResource("30_navra")
+dust_particles = NodePath("../GPUParticles3D")
+camera = NodePath("../Camera3D")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=418881341]
 transform = Transform3D(1, 0, 0, 0, -0.81509835, 0.57932264, 0, -0.57932264, -0.81509835, 0, 8.552454, -43.5381)

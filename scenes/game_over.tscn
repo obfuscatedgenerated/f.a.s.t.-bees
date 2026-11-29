@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bt4lngruqften"]
 
-[ext_resource type="Script" path="res://scenes/game_over.gd" id="1_tbwuq"]
+[ext_resource type="Script" uid="uid://bxmnurq0v78kc" path="res://scripts/game_over.gd" id="1_tbwuq"]
 [ext_resource type="Texture2D" uid="uid://bq3qn7kttimkm" path="res://assets/sprites/andrei.png" id="1_wqhvx"]
 [ext_resource type="Texture2D" uid="uid://jukqcqfnqe3f" path="res://assets/sprites/headline_loss.png" id="1_xeevv"]
 
