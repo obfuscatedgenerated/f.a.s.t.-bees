@@ -20,6 +20,10 @@ signal gameOver
 @export var max_speed: float = 12.0
 @export var acceleration: float = 6.0
 
+@onready var sound_origin = $SoundOrigin
+@onready var small_swarm_audio: AudioStreamPlayer3D = $SoundOrigin/SmallSwarm
+@onready var large_swarm_audio: AudioStreamPlayer3D = $SoundOrigin/LargeSwarm
+
 var bees: Array[Bee] = []
 var aliveBeeCount : int
 var velocities: Array[Vector3] = []
@@ -49,7 +53,31 @@ func _ready() -> void:
 		velocities.append(Vector3.ZERO)
 		wander_offsets.append(_random_disk_offset(swarm_radius))
 		wander_timers.append(randf_range(0.0, wander_change_time))
+	
+	_update_swarm_audio()
 
+
+func _update_sound_origin() -> void:
+	var position_sum := Vector3.ZERO
+	var alive_count := 0
+	for bee in bees:
+		if bee == null:
+			continue
+		position_sum += bee.global_position
+		alive_count += 1
+	if alive_count > 0:
+		sound_origin.global_position = position_sum / alive_count
+
+func _update_swarm_audio() -> void:
+	var swarm_fraction := clampf(float(aliveBeeCount) / float(max_bee_count), 0.0, 1.0)
+	var small_volume := lerpf(1.0, 0.6, swarm_fraction) if aliveBeeCount > 0 else 0.0
+	var large_volume := swarm_fraction
+	var volume_tween := create_tween().set_parallel(true)
+	volume_tween.tween_property(small_swarm_audio, "volume_db", _linear_to_safe_db(small_volume), 0.3)
+	volume_tween.tween_property(large_swarm_audio, "volume_db", _linear_to_safe_db(large_volume), 0.3)
+
+func _linear_to_safe_db(linear_volume: float) -> float:
+	return maxf(linear_to_db(linear_volume), -80.0)
 
 func _physics_process(delta: float) -> void:
 	var new_mouseposition = _get_mouse_world_position()
@@ -97,6 +125,8 @@ func _physics_process(delta: float) -> void:
 
 		bee.moveBee(velocities[i])
 		velocities[i] = bee.velocity
+		
+	_update_sound_origin()
 
 
 func _get_mouse_world_position() -> Vector3:
@@ -145,6 +175,7 @@ func _bee_hit(beeID : int) -> void:
 	hitBee.queue_free()
 	bees[beeID] = null
 	aliveBeeCount -= 1
+	_update_swarm_audio()
 	beeDied.emit(aliveBeeCount)
 	print("GoodBee")
 	if (aliveBeeCount <= 0):

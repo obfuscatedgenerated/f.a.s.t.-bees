@@ -25,6 +25,8 @@
 [ext_resource type="Texture2D" uid="uid://t32hfek2t75u" path="res://assets/materials/woodscurting/Wood_Floor_014_normal.png" id="12_rup4s"]
 [ext_resource type="Texture2D" uid="uid://w03kwox0df20" path="res://assets/materials/woodscurting/Wood_Floor_014_roughness.png" id="13_4kbfs"]
 [ext_resource type="Resource" uid="uid://qife8n8ig6yg" path="res://resources/obstacles/stool.tres" id="13_7t5mc"]
+[ext_resource type="AudioStream" uid="uid://c1xvesrrybp7c" path="res://assets/sounds/small_swarm.ogg" id="25_fh13f"]
+[ext_resource type="AudioStream" uid="uid://c8u05rdlfbnce" path="res://assets/sounds/large_swarm.ogg" id="25_luhhm"]
 [ext_resource type="Shader" uid="uid://ddybbry5dwyne" path="res://scenes/vignette.gdshader" id="26_munwf"]
 [ext_resource type="Script" uid="uid://dqjciv5anednq" path="res://scenes/fps_count.gd" id="27_ts3gi"]
 [ext_resource type="Environment" uid="uid://cuo3hxw6ero83" path="res://resources/world_env_desktop.tres" id="28_0nbtd"]
@@ -145,7 +147,7 @@ size = Vector2(0.025, 0.025)
 
 [node name="World" type="Node3D" unique_id=1720417999]
 script = ExtResource("1_4wyf3")
-timeToWin = 10.0
+timeToWin = 60.0
 
 [node name="Corridor" type="Node3D" parent="." unique_id=1130057828]
 
@@ -216,10 +218,21 @@ possibleObstacles = Array[ExtResource("7_q5onr")]([ExtResource("12_dss4m"), ExtR
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.247, 5, -50)
 
 [node name="BeeController" type="Node3D" parent="." unique_id=266623792 node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.1588736, -34.803577)
 script = ExtResource("7_i7141")
 camera = NodePath("../Camera3D")
 bee_scene = ExtResource("8_4mrxx")
 z_plane = -30.0
+
+[node name="SoundOrigin" type="Node3D" parent="BeeController" unique_id=1129599629]
+
+[node name="SmallSwarm" type="AudioStreamPlayer3D" parent="BeeController/SoundOrigin" unique_id=836124084]
+stream = ExtResource("25_fh13f")
+autoplay = true
+
+[node name="LargeSwarm" type="AudioStreamPlayer3D" parent="BeeController/SoundOrigin" unique_id=1723569326]
+stream = ExtResource("25_luhhm")
+autoplay = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1030569392]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5, -45)
