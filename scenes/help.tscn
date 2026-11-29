@@ -52,7 +52,7 @@ text = "You are a swarm of bees attacking an unsuspecting student...
 
 Use your mouse to dodge the obstacles! Bees that are hit will be substracted from your swarm.
 
-Attack Andrei 5 times successfully to win!"
+Survive long enough to get close to Andrei to enact your revenge!"
 
 [node name="Button" type="Button" parent="." unique_id=1767370892]
 layout_mode = 1
