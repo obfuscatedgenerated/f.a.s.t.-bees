@@ -9,6 +9,7 @@ extends Node3D
 @export var maxSpawnFrequencyMultiplier : float = 10.0
 @export var timeToWin : float
 
+var zPos : float = 0.0
 var elapsedTime : float = 0.0
 var speedIncreaseConstant : float = 10.0
 var frequencyIncreaseConstant : float = 10.0
@@ -24,6 +25,9 @@ func _ready() -> void:
 	gameUINode.setTimer(0.0)
 	gameUINode.setMaxTime(timeToWin)
 	aliveBees = beeControlNode.max_bee_count
+	zPos = beeControlNode.z_plane
+	var andreiTween = get_tree().create_tween()
+	andreiTween.tween_property($Andrei, "global_position", Vector3(0, 5, zPos + 2.5), timeToWin)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
