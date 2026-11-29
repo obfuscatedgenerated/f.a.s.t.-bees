@@ -312,5 +312,6 @@ visibility_aabb = AABB(-5, -6, -40, 10, 12, 80)
 process_material = SubResource("ParticleProcessMaterial_2dd1r")
 draw_pass_1 = SubResource("QuadMesh_ts3gi")
 
+[connection signal="spawn_obstacle" from="Andrei/ObstacleSpawner" to="Andrei/Andrei" method="OnThrow"]
 [connection signal="beeDied" from="BeeController" to="." method="_on_bee_controller_bee_died"]
 [connection signal="gameOver" from="BeeController" to="." method="gameOver"]

@@ -1,6 +1,8 @@
 class_name ObstacleSpawner
 extends Area3D
 
+signal spawn_obstacle()
+
 @onready var obstacle : PackedScene =  preload("res://scenes/obstacle.tscn")
 @onready var colliderNode : CollisionShape3D = $CollisionShape3D
 @onready var obstaclesNode : Node = $SpawnedObstacles
@@ -55,6 +57,7 @@ func spawn() -> void:
 	obstacleInstance.speedMultiplier = speedMultiplier
 	obstaclesNode.add_child(obstacleInstance)
 	obstacleInstance.global_position = randomPos + global_position
+	spawn_obstacle.emit()
 
 func get_random_position_in_area(obstacleSize : float) -> Vector3:
 	return Vector3(randf_range(-areaBounds.x + obstacleSize, areaBounds.x - obstacleSize), randf_range(-areaBounds.y + obstacleSize, areaBounds.y - obstacleSize), 0)
