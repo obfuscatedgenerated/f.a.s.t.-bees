@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://t32hfek2t75u" path="res://assets/materials/woodscurting/Wood_Floor_014_normal.png" id="12_rup4s"]
 [ext_resource type="Texture2D" uid="uid://w03kwox0df20" path="res://assets/materials/woodscurting/Wood_Floor_014_roughness.png" id="13_4kbfs"]
 [ext_resource type="Resource" uid="uid://qife8n8ig6yg" path="res://resources/obstacles/stool.tres" id="13_7t5mc"]
+[ext_resource type="PackedScene" uid="uid://bofkqdgxpwnf8" path="res://scenes/andrei.tscn" id="22_4kbfs"]
 [ext_resource type="AudioStream" uid="uid://c1xvesrrybp7c" path="res://assets/sounds/small_swarm.ogg" id="25_fh13f"]
 [ext_resource type="AudioStream" uid="uid://c8u05rdlfbnce" path="res://assets/sounds/large_swarm.ogg" id="25_luhhm"]
 [ext_resource type="Shader" uid="uid://ddybbry5dwyne" path="res://scripts/vignette.gdshader" id="26_munwf"]
@@ -216,10 +217,15 @@ surface_material_override/0 = ExtResource("8_jhx03")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Corridor/Cieling" unique_id=1943999013]
 shape = ExtResource("3_i7141")
 
-[node name="ObstacleSpawner" parent="." unique_id=342488868 instance=ExtResource("1_nnsk1")]
+[node name="Andrei" type="Node3D" parent="." unique_id=544452171]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 50)
+
+[node name="ObstacleSpawner" parent="Andrei" unique_id=342488868 instance=ExtResource("1_nnsk1")]
 timeBetweenSpawns = 2.5
 possibleObstacles = Array[ExtResource("7_q5onr")]([ExtResource("12_dss4m"), ExtResource("13_7t5mc")])
+
+[node name="Andrei" parent="Andrei" unique_id=8651072 instance=ExtResource("22_4kbfs")]
+transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, 0, -2.335, -4.855)
 
 [node name="ObstacleDespawner" parent="." unique_id=1446676650 instance=ExtResource("2_rwgxs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.247, 5, -50)

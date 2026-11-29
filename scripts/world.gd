@@ -1,7 +1,7 @@
 class_name WorldManager
 extends Node3D
 
-@onready var spawnerNode : ObstacleSpawner = $ObstacleSpawner
+@onready var spawnerNode : ObstacleSpawner = $Andrei/ObstacleSpawner
 @onready var gameUINode : UIViewModel = $"CanvasLayer/Game HUD"
 @onready var beeControlNode : BeeController = $"BeeController"
 
