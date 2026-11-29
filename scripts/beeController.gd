@@ -129,7 +129,6 @@ func _physics_process(delta: float) -> void:
 		
 	_update_sound_origin()
 
-
 func _get_mouse_world_position() -> Vector3:
 	var mouse_position = get_viewport().get_mouse_position()
 	var ray_origin = camera.project_ray_origin(mouse_position)
