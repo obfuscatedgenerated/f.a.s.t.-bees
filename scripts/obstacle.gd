@@ -34,6 +34,7 @@ func create_trimesh_from_node(root: Node3D) -> void:
 		var relativeTransform : Transform3D = objectSpaceInverse * meshInstance.global_transform
 
 		var shape := ConcavePolygonShape3D.new()
+		shape.backface_collision = true
 		shape.set_faces(bake_faces(meshInstance.mesh.get_faces(), relativeTransform))
 
 		var collisionShape := CollisionShape3D.new()
@@ -64,22 +65,37 @@ func _ready() -> void:
 	)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+# max distance / rotation per physics substep, keeps fast obstacles from skipping over bees
+const MAX_STEP_DISTANCE : float = 0.1
+const MAX_STEP_ROT_DEG : float = 5.0
+const MAX_SUBSTEPS : int = 32
+
+
 func _physics_process(delta: float) -> void:
-	# spin visual + colliders together in physics step so they stay in sync
-	objectNode.rotation_degrees += randRotDeg * delta
-	for collisionShape in collisionShapes:
-		collisionShape.transform = objectNode.transform
+	var fullVelocity := Vector3(0.0, 0.0, -obstacleDto.speed) * speedMultiplier * delta
+	var frameDistance := fullVelocity.length() * delta
+	var frameRotDeg := maxf(absf(randRotDeg.x), maxf(absf(randRotDeg.y), absf(randRotDeg.z))) * delta
 
-	velocity = Vector3(0.0, 0.0, -obstacleDto.speed) * speedMultiplier * delta
-	move_and_slide()
+	var substeps := clampi(
+		ceili(maxf(frameDistance / MAX_STEP_DISTANCE, frameRotDeg / MAX_STEP_ROT_DEG)),
+		1,
+		MAX_SUBSTEPS
+	)
 
-	for collisionIndex in get_slide_collision_count():
-		var collision = get_slide_collision(collisionIndex)
-		var otherBody = collision.get_collider()
+	# move_and_slide moves by velocity * delta, so split velocity across the substeps
+	for _step in substeps:
+		# spin visual + colliders together in physics step so they stay in sync
+		objectNode.rotation_degrees += randRotDeg * delta / substeps
+		for collisionShape in collisionShapes:
+			collisionShape.transform = objectNode.transform
 
-		if otherBody is Bee:
-			otherBody.die()
+		velocity = fullVelocity / substeps
+		move_and_slide()
+
+		for collisionIndex in get_slide_collision_count():
+			var otherBody = get_slide_collision(collisionIndex).get_collider()
+			if otherBody is Bee:
+				otherBody.die()
 
 
 func _on_area_entered(area: Area3D) -> void:
