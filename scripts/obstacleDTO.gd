@@ -10,7 +10,6 @@ extends Resource
 @export var speed : float
 
 # TODO accept custom collider shape, cans are vertical, stools are funny!
-# TODO make the collider rotate with the objectRot
 # TODO randomiser weighting
 # TODO make the fact that scale is only the mesh not collider clearer
 # TODO adapt speed as game goes
