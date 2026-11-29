@@ -28,6 +28,7 @@
 [ext_resource type="AudioStream" uid="uid://c1xvesrrybp7c" path="res://assets/sounds/small_swarm.ogg" id="25_fh13f"]
 [ext_resource type="AudioStream" uid="uid://c8u05rdlfbnce" path="res://assets/sounds/large_swarm.ogg" id="25_luhhm"]
 [ext_resource type="Shader" uid="uid://ddybbry5dwyne" path="res://scenes/vignette.gdshader" id="26_munwf"]
+[ext_resource type="AudioStream" uid="uid://cbvt1c5nrwbfj" path="res://assets/sounds/death.wav" id="27_rup4s"]
 [ext_resource type="Script" uid="uid://dqjciv5anednq" path="res://scenes/fps_count.gd" id="27_ts3gi"]
 [ext_resource type="Environment" uid="uid://cuo3hxw6ero83" path="res://resources/world_env_desktop.tres" id="28_0nbtd"]
 [ext_resource type="Script" uid="uid://d1kdkxt3cbud4" path="res://scenes/env_compat.gd" id="29_37qwj"]
@@ -85,6 +86,12 @@ anisotropy_flowmap = ExtResource("10_luhhm")
 heightmap_enabled = true
 heightmap_texture = ExtResource("11_fh13f")
 uv1_scale = Vector3(500, 2, 1)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2dd1r"]
+random_pitch = 1.0717734
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("27_rup4s")
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_clbkb"]
 dof_blur_far_enabled = true
@@ -233,6 +240,10 @@ autoplay = true
 [node name="LargeSwarm" type="AudioStreamPlayer3D" parent="BeeController/SoundOrigin" unique_id=1723569326]
 stream = ExtResource("25_luhhm")
 autoplay = true
+
+[node name="Death" type="AudioStreamPlayer3D" parent="BeeController/SoundOrigin" unique_id=539242828]
+stream = SubResource("AudioStreamRandomizer_2dd1r")
+max_polyphony = 6
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1030569392]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5, -45)

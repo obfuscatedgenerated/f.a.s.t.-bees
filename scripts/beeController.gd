@@ -23,6 +23,7 @@ signal gameOver
 @onready var sound_origin = $SoundOrigin
 @onready var small_swarm_audio: AudioStreamPlayer3D = $SoundOrigin/SmallSwarm
 @onready var large_swarm_audio: AudioStreamPlayer3D = $SoundOrigin/LargeSwarm
+@onready var death_audio: AudioStreamPlayer3D = $SoundOrigin/Death
 
 var bees: Array[Bee] = []
 var aliveBeeCount : int
@@ -175,6 +176,7 @@ func _bee_hit(beeID : int) -> void:
 	hitBee.queue_free()
 	bees[beeID] = null
 	aliveBeeCount -= 1
+	death_audio.play()
 	_update_swarm_audio()
 	beeDied.emit(aliveBeeCount)
 	print("GoodBee")
