@@ -27,11 +27,11 @@
 [ext_resource type="Resource" uid="uid://qife8n8ig6yg" path="res://resources/obstacles/stool.tres" id="13_7t5mc"]
 [ext_resource type="AudioStream" uid="uid://c1xvesrrybp7c" path="res://assets/sounds/small_swarm.ogg" id="25_fh13f"]
 [ext_resource type="AudioStream" uid="uid://c8u05rdlfbnce" path="res://assets/sounds/large_swarm.ogg" id="25_luhhm"]
-[ext_resource type="Shader" uid="uid://ddybbry5dwyne" path="res://scenes/vignette.gdshader" id="26_munwf"]
+[ext_resource type="Shader" uid="uid://ddybbry5dwyne" path="res://scripts/vignette.gdshader" id="26_munwf"]
 [ext_resource type="AudioStream" uid="uid://cbvt1c5nrwbfj" path="res://assets/sounds/death.wav" id="27_rup4s"]
-[ext_resource type="Script" uid="uid://dqjciv5anednq" path="res://scenes/fps_count.gd" id="27_ts3gi"]
+[ext_resource type="Script" uid="uid://dqjciv5anednq" path="res://scripts/fps_count.gd" id="27_ts3gi"]
 [ext_resource type="Environment" uid="uid://cuo3hxw6ero83" path="res://resources/world_env_desktop.tres" id="28_0nbtd"]
-[ext_resource type="Script" uid="uid://d1kdkxt3cbud4" path="res://scenes/env_compat.gd" id="29_37qwj"]
+[ext_resource type="Script" uid="uid://d1kdkxt3cbud4" path="res://scripts/env_compat.gd" id="29_37qwj"]
 [ext_resource type="Environment" uid="uid://crmgtpkd2rnfd" path="res://resources/world_env_web.tres" id="30_navra"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f17e3"]
@@ -230,6 +230,7 @@ script = ExtResource("7_i7141")
 camera = NodePath("../Camera3D")
 bee_scene = ExtResource("8_4mrxx")
 z_plane = -30.0
+max_bee_count = 200
 
 [node name="SoundOrigin" type="Node3D" parent="BeeController" unique_id=1129599629]
 

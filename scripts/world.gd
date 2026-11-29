@@ -58,12 +58,11 @@ func _on_bee_controller_bee_died(aliveBeeCount) -> void:
 
 func gameWin():
 	print(aliveBees)
-	var sceneInstance : WinScreen = preload("res://scenes/game_win.tscn").instantiate() 
+	var sceneInstance : EndScreen = preload("res://scenes/game_win.tscn").instantiate() 
 	get_tree().root.add_child(sceneInstance)
-	sceneInstance.setBees(aliveBees)
 	queue_free()
 
 func gameOver() -> void:
-	var sceneInstance = preload("res://scenes/game_over.tscn").instantiate() 
+	var sceneInstance : EndScreen= preload("res://scenes/game_over.tscn").instantiate() 
 	get_tree().root.add_child(sceneInstance)
 	queue_free()

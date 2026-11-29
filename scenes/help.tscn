@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://o2xh3duis5ug"]
 
-[ext_resource type="Script" uid="uid://cj514ubwl4hdl" path="res://scenes/help.gd" id="1_50phg"]
+[ext_resource type="Script" uid="uid://cj514ubwl4hdl" path="res://scripts/help.gd" id="1_50phg"]
 [ext_resource type="FontFile" uid="uid://d1rjetce4vb2m" path="res://assets/fonts/Oh, Beehive!.otf" id="1_ci552"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_50phg"]
