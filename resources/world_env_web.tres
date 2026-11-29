@@ -1,7 +1,7 @@
 [gd_resource type="Environment" format=3 uid="uid://crmgtpkd2rnfd"]
 
 [resource]
-background_color = Color(0.11764706, 0.11764706, 0.13333334, 1)
+background_color = Color(0.6298782, 0.6300699, 0.668632, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.61866313, 0.59266585, 0.519232, 1)
 ambient_light_energy = 0.64
@@ -18,8 +18,8 @@ glow_strength = 0.87
 glow_bloom = 0.62
 fog_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.18016103, 0.1801616, 0.19689944, 1)
-fog_density = 0.7629
+fog_light_color = Color(0.6762658, 0.6763802, 0.7034671, 1)
+fog_density = 0.3918
 fog_depth_begin = 29.0
 fog_depth_end = 130.0
 adjustment_enabled = true
