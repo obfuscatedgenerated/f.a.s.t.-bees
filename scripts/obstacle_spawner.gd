@@ -49,7 +49,7 @@ func spawn() -> void:
 		return
 	var randomObstacleIndex : int = randi_range(0, possibleObstacles.size() - 1)
 	var obstacleDto = possibleObstacles[randomObstacleIndex]
-	var randomPos : Vector3 = get_random_position_in_area(obstacleDto.colliderSize)
+	var randomPos : Vector3 = get_random_position_in_area(obstacleDto.safeZone)
 	var obstacleInstance : Obstacle = obstacle.instantiate()
 	obstacleInstance.obstacleDto = obstacleDto
 	obstacleInstance.speedMultiplier = speedMultiplier

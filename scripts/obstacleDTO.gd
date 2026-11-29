@@ -6,8 +6,8 @@ extends Resource
 @export var objectBaseRotDeg : Vector3 = Vector3(0.0, 0.0, 0.0)
 @export var objectRandRotDegMinSpeed : Vector3 = Vector3(0.0, 0.0, 0.0)
 @export var objectRandRotDegMaxSpeed : Vector3 = Vector3(0.0, 0.0, 0.0)
-@export var colliderSize : float
 @export var speed : float
+@export var safeZone: float
 
 # TODO accept custom collider shape, cans are vertical, stools are funny!
 # TODO randomiser weighting
