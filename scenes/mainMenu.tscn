@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://bkm3ojslv0kl6" path="res://scripts/main_menu.gd" id="1_qkhwq"]
 [ext_resource type="Texture2D" uid="uid://u7tjd0oq3i8k" path="res://assets/sprites/Bee2.png" id="2_3d1i7"]
 [ext_resource type="FontFile" uid="uid://d1rjetce4vb2m" path="res://assets/fonts/Oh, Beehive!.otf" id="2_l7wge"]
-[ext_resource type="FontFile" uid="uid://bbgthhr5wp07e" path="res://assets/fonts/Bee.ttf" id="3_7nrmo"]
 [ext_resource type="Script" uid="uid://dlbjaoxllxt8b" path="res://scripts/splashImage.gd" id="5_7nrmo"]
+[ext_resource type="AudioStream" uid="uid://ccooudct0iojy" path="res://assets/sounds/music/fast bees.wav" id="5_clbkb"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_3d1i7"]
 font = ExtResource("2_l7wge")
@@ -212,6 +212,10 @@ horizontal_alignment = 1
 layout_mode = 2
 max_value = 1.0
 show_percentage = false
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=349933666]
+stream = ExtResource("5_clbkb")
+autoplay = true
 
 [connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play"]
 [connection signal="pressed" from="VBoxContainer/HelpButton" to="." method="_on_help"]
