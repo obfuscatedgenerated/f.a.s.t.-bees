@@ -39,3 +39,13 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_xeevv")
 stretch_mode = 5
+
+[node name="Button" type="Button" parent="." unique_id=649975693]
+layout_mode = 0
+offset_left = 985.0
+offset_top = 523.0
+offset_right = 1109.0
+offset_bottom = 565.0
+text = "Buzz off!"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
