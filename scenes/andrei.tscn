@@ -95,6 +95,7 @@ _data = {
 script = ExtResource("1_qr0yt")
 torsoSpriteTexture = ExtResource("2_lacs0")
 torsoThrowTexture = ExtResource("3_1cjx8")
+throwDuration = 0.25
 
 [node name="Legs" type="Sprite3D" parent="." unique_id=935567154]
 texture = ExtResource("1_wipfv")
@@ -108,7 +109,7 @@ libraries/ = SubResource("AnimationLibrary_sq8jy")
 autoplay = &"Run"
 
 [node name="ThrowDuration" type="Timer" parent="." unique_id=1931231906]
-wait_time = 1.5
+wait_time = 0.25
 one_shot = true
 
 [connection signal="timeout" from="ThrowDuration" to="." method="OnThrowEnd"]
