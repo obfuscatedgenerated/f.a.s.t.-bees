@@ -7,8 +7,8 @@
 script = ExtResource("2_cp75t")
 object = ExtResource("1_e3pub")
 objectScale = Vector3(5, 5, 5)
-objectRandRotDegMinSpeed = Vector3(10, 10, 10)
-objectRandRotDegMaxSpeed = Vector3(30, 30, 30)
+objectRandRotDegMinSpeed = Vector3(30, 30, 30)
+objectRandRotDegMaxSpeed = Vector3(50, 50, 50)
 speed = 1000.0
 safeZone = 3.0
 metadata/_custom_type_script = "uid://cht88q8q1vpnj"
