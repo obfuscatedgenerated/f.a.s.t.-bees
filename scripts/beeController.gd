@@ -19,6 +19,7 @@ signal gameOver
 @export var cursor_speed_boost: float = 8
 @export var max_speed: float = 12.0
 @export var acceleration: float = 6.0
+@export var swarm_max_db: float = -6.0
 
 @onready var sound_origin = $SoundOrigin
 @onready var small_swarm_audio: AudioStreamPlayer3D = $SoundOrigin/SmallSwarm
@@ -78,7 +79,7 @@ func _update_swarm_audio() -> void:
 	volume_tween.tween_property(large_swarm_audio, "volume_db", _linear_to_safe_db(large_volume), 0.3)
 
 func _linear_to_safe_db(linear_volume: float) -> float:
-	return maxf(linear_to_db(linear_volume), -80.0)
+	return maxf(linear_to_db(linear_volume) + swarm_max_db, -80.0)
 
 func _physics_process(delta: float) -> void:
 	var new_mouseposition = _get_mouse_world_position()
