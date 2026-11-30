@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://0rsyt5glh07o"
+path="res://.godot/imported/you stink.wav-59022e39486a89d068648aaf656dc7a0.sample"
+
+[deps]
+
+source_file="res://assets/sounds/you stink.wav"
+dest_files=["res://.godot/imported/you stink.wav-59022e39486a89d068648aaf656dc7a0.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
