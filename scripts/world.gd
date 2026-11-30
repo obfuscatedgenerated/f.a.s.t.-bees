@@ -9,6 +9,14 @@ extends Node3D
 @export var maxSpawnFrequencyMultiplier : float = 10.0
 @export var timeToWin : float
 
+@export_group("Aimed Throws")
+## Chance a throw is aimed at the swarm at the start of a run
+@export_range(0.0, 1.0) var aimChanceStart : float = 0.1
+## Chance the curve approaches but never reaches, so it stays fair in endless too
+@export_range(0.0, 1.0) var aimChanceMax : float = 0.66
+## Seconds to close ~63% of the gap between start and max
+@export var aimChanceTimeConstant : float = 40.0
+
 var zPos : float = 0.0
 var elapsedTime : float = 0.0
 var speedIncreaseConstant : float = 10.0
@@ -43,6 +51,7 @@ func _process(delta: float) -> void:
 		spawnerNode.speedMultiplier = newSpeedMultiplier
 	if (newFrequencyMultiplier < maxSpawnFrequencyMultiplier):
 		spawnerNode.spawnTimerModifier = 1 + newFrequencyMultiplier
+	spawnerNode.aimChance = aimChanceMax - (aimChanceMax - aimChanceStart) * exp(-elapsedTime / aimChanceTimeConstant)
 	
 	for idx in scrolling_x_pos.size():
 		var entry = scrolling_x_pos[idx]
