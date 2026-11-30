@@ -17,6 +17,7 @@ func die():
 
 
 func moveBee(newVelocity: Vector3) -> void:
+	newVelocity.z = 0
 	velocity = newVelocity
 	move_and_slide()
 	
