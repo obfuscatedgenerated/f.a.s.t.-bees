@@ -47,8 +47,8 @@ func _ready() -> void:
 		new_bee.killBee.connect(_bee_hit)
 		add_child(new_bee)
 		
-		#set them within an area around the cursor
-		new_bee.global_position = mouse_world_position + _random_disk_offset(swarm_radius)
+		#set them within an area around the center
+		new_bee.global_position = _random_disk_offset(swarm_radius)
 		
 		#stor in array to be referenced later
 		bees.append(new_bee)
