@@ -249,6 +249,7 @@ camera = NodePath("../Camera3D")
 bee_scene = ExtResource("8_4mrxx")
 z_plane = -30.0
 max_bee_count = 100
+swarm_radius = 0.8
 
 [node name="SoundOrigin" type="Node3D" parent="BeeController" unique_id=1129599629]
 

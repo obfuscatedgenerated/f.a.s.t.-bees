@@ -48,7 +48,7 @@ func _ready() -> void:
 		add_child(new_bee)
 		
 		#set them within an area around the center
-		new_bee.global_position = Vector3(0,0, z_plane) + _random_disk_offset(swarm_radius)
+		new_bee.global_position = Vector3(global_position.x, global_position.y, z_plane) + _random_disk_offset(swarm_radius)
 		
 		#stor in array to be referenced later
 		bees.append(new_bee)
