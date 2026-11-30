@@ -9,7 +9,7 @@ env:
 
 jobs:
   export:
-    name: Export (Windows, Web, iOS project)
+    name: Export (Windows, Linux, macOS, Web, Android, iOS project)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,7 +21,7 @@ jobs:
           path: |
             ~/godot
             ~/.local/share/godot/export_templates
-          key: godot-${{ env.GODOT_VERSION }}-win-web-ios
+          key: godot-${{ env.GODOT_VERSION }}-win-linux-mac-web-android-ios
 
       - name: Install Godot and export templates
         if: steps.godot-cache.outputs.cache-hit != 'true'
@@ -37,37 +37,118 @@ jobs:
           unzip -joq /tmp/templates.tpz \
             templates/version.txt \
             'templates/windows_*_x86_64*' \
+            'templates/windows_*_arm64*' \
+            'templates/linux_*.x86_64' \
+            'templates/linux_*.arm64' \
+            templates/macos.zip \
             'templates/web_*' \
+            'templates/android_*.apk' \
             templates/ios.zip \
             -d "$templates_dir"
           rm /tmp/godot.zip /tmp/templates.tpz
+
+      # uses the real keystore if the secrets are set, otherwise a throwaway one so the
+      # apk still installs (but won't update over a build signed with a different key)
+      - name: Set up Android keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_USER: ${{ secrets.ANDROID_KEYSTORE_USER }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          keystore_path="$RUNNER_TEMP/release.keystore"
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$keystore_path"
+            keystore_user="$ANDROID_KEYSTORE_USER"
+            keystore_password="$ANDROID_KEYSTORE_PASSWORD"
+          else
+            echo "::warning::No Android keystore secret set, signing with a throwaway key"
+            keystore_user="fastbees"
+            keystore_password="$(openssl rand -hex 16)"
+            keytool -genkeypair -v \
+              -keystore "$keystore_path" \
+              -alias "$keystore_user" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$keystore_password" -keypass "$keystore_password" \
+              -dname "CN=F.A.S.T. Bees CI"
+          fi
+          echo "::add-mask::$keystore_password"
+          echo "GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$keystore_path" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_RELEASE_USER=$keystore_user" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=$keystore_password" >> "$GITHUB_ENV"
 
       - name: Import project
         run: ~/godot/godot --headless --path . --import
 
       - name: Export
         run: |
-          mkdir -p build/windows build/web build/ios
+          mkdir -p build/windows build/windows-arm build/linux build/linux-arm build/mac build/web build/android build/ios
           # stop Godot importing its own export output
           touch build/.gdignore
-          ~/godot/godot --headless --path . --export-release "Windows Desktop" build/windows/FASTBees.exe
-          ~/godot/godot --headless --path . --export-release "Web" build/web/index.html
-          ~/godot/godot --headless --path . --export-release "iOS" build/ios/FASTBees.ipa
+          godot() { ~/godot/godot --headless --path . "$@"; }
+          godot --export-release "Windows x64" build/windows/FASTBees.exe
+          godot --export-release "Windows ARM" build/windows-arm/FASTBees.exe
+          godot --export-release "Linux x64" build/linux/FASTBees
+          godot --export-release "Linux ARM64" build/linux-arm/FASTBees
+          godot --export-release "macOS" build/mac/FASTBees.zip
+          godot --export-release "Web" build/web/index.html
+          godot --export-release "Android" build/android/FASTBees.apk
+          godot --export-release "iOS" build/ios/FASTBees.ipa
           test -f build/windows/FASTBees.exe
+          test -f build/windows-arm/FASTBees.exe
+          test -f build/linux/FASTBees
+          test -f build/linux-arm/FASTBees
+          test -f build/mac/FASTBees.zip
           test -f build/web/index.html
+          test -f build/android/FASTBees.apk
           test -d build/ios/FASTBees.xcodeproj
 
-      - name: Upload Windows build
+      - name: Upload Windows x64 build
         uses: actions/upload-artifact@v4
         with:
-          name: FASTBees-windows
+          name: FASTBees-windows-x64
           path: build/windows
+
+      - name: Upload Windows ARM build
+        uses: actions/upload-artifact@v4
+        with:
+          name: FASTBees-windows-arm64
+          path: build/windows-arm
+
+      # tarred so the executable bit survives the artifact round trip
+      - name: Pack Linux builds
+        run: |
+          tar -czf FASTBees-linux-x64.tar.gz -C build/linux .
+          tar -czf FASTBees-linux-arm64.tar.gz -C build/linux-arm .
+
+      - name: Upload Linux x64 build
+        uses: actions/upload-artifact@v4
+        with:
+          name: FASTBees-linux-x64
+          path: FASTBees-linux-x64.tar.gz
+
+      - name: Upload Linux ARM64 build
+        uses: actions/upload-artifact@v4
+        with:
+          name: FASTBees-linux-arm64
+          path: FASTBees-linux-arm64.tar.gz
+
+      - name: Upload macOS build
+        uses: actions/upload-artifact@v4
+        with:
+          name: FASTBees-macos
+          path: build/mac/FASTBees.zip
 
       - name: Upload Web build
         uses: actions/upload-artifact@v4
         with:
           name: FASTBees-web
           path: build/web
+
+      - name: Upload Android build
+        uses: actions/upload-artifact@v4
+        with:
+          name: FASTBees-android
+          path: build/android/FASTBees.apk
 
       # tarred so xcframework symlinks and permissions survive the artifact round trip
       - name: Pack iOS Xcode project
