@@ -47,12 +47,21 @@ grow_vertical = 2
 texture = ExtResource("1_xeevv")
 stretch_mode = 5
 
-[node name="Button" type="Button" parent="TextureRect2" unique_id=649975693]
+[node name="Back" type="Button" parent="TextureRect2" unique_id=649975693]
+layout_mode = 0
+offset_left = 845.0
+offset_top = 108.0
+offset_right = 969.0
+offset_bottom = 150.0
+text = "Buzz off!"
+
+[node name="Replay" type="Button" parent="TextureRect2" unique_id=299873591]
 layout_mode = 0
 offset_left = 984.0
 offset_top = 108.0
 offset_right = 1108.0
 offset_bottom = 150.0
-text = "Buzz off!"
+text = "Try again"
 
-[connection signal="pressed" from="TextureRect2/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="TextureRect2/Back" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="TextureRect2/Replay" to="." method="_on_replay_pressed"]

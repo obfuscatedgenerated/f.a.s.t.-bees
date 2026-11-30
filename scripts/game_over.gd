@@ -19,3 +19,8 @@ func _on_button_pressed() -> void:
 		level.queue_free()
 	get_tree().change_scene_to_file("res://scenes/mainMenu.tscn")
 	queue_free()
+
+
+func _on_replay_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/world.tscn")
+	queue_free()
