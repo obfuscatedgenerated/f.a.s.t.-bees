@@ -59,7 +59,7 @@ func _ready() -> void:
 	_update_swarm_audio()
 
 
-func _update_sound_origin() -> void:
+func get_swarm_centre() -> Vector3:
 	var position_sum := Vector3.ZERO
 	var alive_count := 0
 	for bee in bees:
@@ -67,8 +67,12 @@ func _update_sound_origin() -> void:
 			continue
 		position_sum += bee.global_position
 		alive_count += 1
-	if alive_count > 0:
-		sound_origin.global_position = position_sum / alive_count
+	if alive_count == 0:
+		return global_position
+	return position_sum / alive_count
+
+func _update_sound_origin() -> void:
+	sound_origin.global_position = get_swarm_centre()
 
 func _update_swarm_audio() -> void:
 	var swarm_fraction := clampf(float(aliveBeeCount) / float(max_bee_count), 0.0, 1.0)

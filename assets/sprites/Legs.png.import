@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://hbf2bxp65m66"
 path.s3tc="res://.godot/imported/Legs.png-17489f6b7eff09138457565f28b23259.s3tc.ctex"
+path.etc2="res://.godot/imported/Legs.png-17489f6b7eff09138457565f28b23259.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/Legs.png"
-dest_files=["res://.godot/imported/Legs.png-17489f6b7eff09138457565f28b23259.s3tc.ctex"]
+dest_files=["res://.godot/imported/Legs.png-17489f6b7eff09138457565f28b23259.s3tc.ctex", "res://.godot/imported/Legs.png-17489f6b7eff09138457565f28b23259.etc2.ctex"]
 
 [params]
 

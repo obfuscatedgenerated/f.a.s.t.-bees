@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bj87avckps2sl"
 path.s3tc="res://.godot/imported/stool_Wood_Floor_016_basecolor.webp-caa1889d7fce6eacdd5b4412b3ec0b76.s3tc.ctex"
+path.etc2="res://.godot/imported/stool_Wood_Floor_016_basecolor.webp-caa1889d7fce6eacdd5b4412b3ec0b76.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/stool_Wood_Floor_016_basecolor.webp"
-dest_files=["res://.godot/imported/stool_Wood_Floor_016_basecolor.webp-caa1889d7fce6eacdd5b4412b3ec0b76.s3tc.ctex"]
+dest_files=["res://.godot/imported/stool_Wood_Floor_016_basecolor.webp-caa1889d7fce6eacdd5b4412b3ec0b76.s3tc.ctex", "res://.godot/imported/stool_Wood_Floor_016_basecolor.webp-caa1889d7fce6eacdd5b4412b3ec0b76.etc2.ctex"]
 
 [params]
 

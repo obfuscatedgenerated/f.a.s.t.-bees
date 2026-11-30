@@ -21,6 +21,7 @@ var aliveBees : int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	spawnerNode.swarm = beeControlNode
 	gameUINode.setBeesRemaining(beeControlNode.max_bee_count)
 	gameUINode.setTimer(0.0)
 	gameUINode.setMaxTime(timeToWin)

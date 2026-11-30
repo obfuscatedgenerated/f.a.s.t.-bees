@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyq0cydsbr2ju"
 path.s3tc="res://.godot/imported/Wood_Wall_roughness.png-fb6da36c337d148601b21b42d46acb50.s3tc.ctex"
+path.etc2="res://.godot/imported/Wood_Wall_roughness.png-fb6da36c337d148601b21b42d46acb50.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/materials/woodwall/Wood_Wall_roughness.png"
-dest_files=["res://.godot/imported/Wood_Wall_roughness.png-fb6da36c337d148601b21b42d46acb50.s3tc.ctex"]
+dest_files=["res://.godot/imported/Wood_Wall_roughness.png-fb6da36c337d148601b21b42d46acb50.s3tc.ctex", "res://.godot/imported/Wood_Wall_roughness.png-fb6da36c337d148601b21b42d46acb50.etc2.ctex"]
 
 [params]
 

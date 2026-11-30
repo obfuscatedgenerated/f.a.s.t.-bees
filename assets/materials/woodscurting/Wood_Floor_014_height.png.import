@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dr6ik1i15gma1"
 path.s3tc="res://.godot/imported/Wood_Floor_014_height.png-7c53765b0012b056fc4e6477014c6b6c.s3tc.ctex"
+path.etc2="res://.godot/imported/Wood_Floor_014_height.png-7c53765b0012b056fc4e6477014c6b6c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/materials/woodscurting/Wood_Floor_014_height.png"
-dest_files=["res://.godot/imported/Wood_Floor_014_height.png-7c53765b0012b056fc4e6477014c6b6c.s3tc.ctex"]
+dest_files=["res://.godot/imported/Wood_Floor_014_height.png-7c53765b0012b056fc4e6477014c6b6c.s3tc.ctex", "res://.godot/imported/Wood_Floor_014_height.png-7c53765b0012b056fc4e6477014c6b6c.etc2.ctex"]
 
 [params]
 

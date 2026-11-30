@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bjc3b7wl3jhk8"
 path.s3tc="res://.godot/imported/Ceiling_Drop_Tiles_001_roughness.jpg-06e2aba4bbbb78c13fb08d322dd3afca.s3tc.ctex"
+path.etc2="res://.godot/imported/Ceiling_Drop_Tiles_001_roughness.jpg-06e2aba4bbbb78c13fb08d322dd3afca.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/materials/woodceiling/Ceiling_Drop_Tiles_001_roughness.jpg"
-dest_files=["res://.godot/imported/Ceiling_Drop_Tiles_001_roughness.jpg-06e2aba4bbbb78c13fb08d322dd3afca.s3tc.ctex"]
+dest_files=["res://.godot/imported/Ceiling_Drop_Tiles_001_roughness.jpg-06e2aba4bbbb78c13fb08d322dd3afca.s3tc.ctex", "res://.godot/imported/Ceiling_Drop_Tiles_001_roughness.jpg-06e2aba4bbbb78c13fb08d322dd3afca.etc2.ctex"]
 
 [params]
 
