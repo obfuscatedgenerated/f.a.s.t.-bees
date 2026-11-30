@@ -60,7 +60,7 @@ func _on_quit() -> void:
 	get_tree().quit()
 
 func _on_render_scale_changed(new_scale: float) -> void:
-	var render_resolution := RenderScale.get_render_resolution()
+	var render_resolution : Vector2i = RenderScale.get_render_resolution()
 	var window_size := get_window().size
 	var rendering_method := RenderingServer.get_current_rendering_method()
 	var renderer_names := {
