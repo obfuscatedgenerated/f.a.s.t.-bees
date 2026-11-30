@@ -1,0 +1,125 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.7-stable"
+
+jobs:
+  export:
+    name: Export (Windows, Web, iOS project)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Godot
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-win-web-ios
+
+      - name: Install Godot and export templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          base_url="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}"
+          templates_dir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION/-/.}"
+          mkdir -p ~/godot "$templates_dir"
+          curl -fsSL -o /tmp/godot.zip "${base_url}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}_linux.x86_64 ~/godot/godot
+          curl -fsSL -o /tmp/templates.tpz "${base_url}/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          # only unpack the templates this workflow uses (the full set is ~2 GB)
+          unzip -joq /tmp/templates.tpz \
+            templates/version.txt \
+            'templates/windows_*_x86_64*' \
+            'templates/web_*' \
+            templates/ios.zip \
+            -d "$templates_dir"
+          rm /tmp/godot.zip /tmp/templates.tpz
+
+      - name: Import project
+        run: ~/godot/godot --headless --path . --import
+
+      - name: Export
+        run: |
+          mkdir -p build/windows build/web build/ios
+          # stop Godot importing its own export output
+          touch build/.gdignore
+          ~/godot/godot --headless --path . --export-release "Windows Desktop" build/windows/FASTBees.exe
+          ~/godot/godot --headless --path . --export-release "Web" build/web/index.html
+          ~/godot/godot --headless --path . --export-release "iOS" build/ios/FASTBees.ipa
+          test -f build/windows/FASTBees.exe
+          test -f build/web/index.html
+          test -d build/ios/FASTBees.xcodeproj
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: FASTBees-windows
+          path: build/windows
+
+      - name: Upload Web build
+        uses: actions/upload-artifact@v4
+        with:
+          name: FASTBees-web
+          path: build/web
+
+      # tarred so xcframework symlinks and permissions survive the artifact round trip
+      - name: Pack iOS Xcode project
+        run: tar -czf ios-project.tar.gz -C build ios
+
+      - name: Upload iOS Xcode project
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-project
+          path: ios-project.tar.gz
+          retention-days: 1
+
+  ios:
+    name: Build iOS (.ipa, unsigned)
+    needs: export
+    runs-on: macos-latest
+    steps:
+      - name: Download iOS Xcode project
+        uses: actions/download-artifact@v4
+        with:
+          name: ios-project
+
+      - name: Unpack
+        run: tar -xzf ios-project.tar.gz
+
+      - name: Build
+        run: |
+          xcodebuild \
+            -project ios/FASTBees.xcodeproj \
+            -scheme FASTBees \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath derived \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            build
+
+      - name: Package .ipa
+        run: |
+          app_path=$(find derived/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -n 1)
+          test -n "$app_path"
+          mkdir -p Payload
+          cp -R "$app_path" Payload/
+          zip -qry FASTBees.ipa Payload
+
+      - name: Upload .ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: FASTBees-ios
+          path: FASTBees.ipa
