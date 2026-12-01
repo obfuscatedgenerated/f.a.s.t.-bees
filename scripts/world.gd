@@ -11,16 +11,18 @@ extends Node3D
 
 @export_group("Aimed Throws")
 ## Chance a throw is aimed at the swarm at the start of a run
-@export_range(0.0, 1.0) var aimChanceStart : float = 0.1
+@export_range(0.0, 1.0) var aimChanceStart : float = 0.05
 ## Chance the curve approaches but never reaches, so it stays fair in endless too
-@export_range(0.0, 1.0) var aimChanceMax : float = 0.66
+@export_range(0.0, 1.0) var aimChanceMax : float = 0.5
 ## Seconds to close ~63% of the gap between start and max
-@export var aimChanceTimeConstant : float = 40.0
+@export var aimChanceTimeConstant : float = 30.0
 
 var zPos : float = 0.0
 var elapsedTime : float = 0.0
-var speedIncreaseConstant : float = 10.0
-var frequencyIncreaseConstant : float = 10.0
+## Seconds for obstacle speed to go up by 1x
+@export var speedIncreaseConstant : float = 15.0
+## Seconds for spawn rate to go up by 1x
+@export var frequencyIncreaseConstant : float = 10.0
 var aliveBees : int
 
 @onready var scrolling_y : Array[MeshInstance3D] = [$Corridor/Floor/Mesh, $Corridor/Cieling/Mesh]
