@@ -37,15 +37,17 @@ func _ready() -> void:
 	gameUINode.setMaxTime(timeToWin)
 	aliveBees = beeControlNode.max_bee_count
 	zPos = beeControlNode.z_plane
-	var andreiTween = get_tree().create_tween()
-	andreiTween.tween_property($Andrei, "global_position", Vector3(0, 5, zPos + 2.5), timeToWin)
+	
+	if not GameSession.endless:
+		var andreiTween = get_tree().create_tween()
+		andreiTween.tween_property($Andrei, "global_position", Vector3(0, 5, zPos + 2.5), timeToWin)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	elapsedTime += delta
 	gameUINode.setTimer(elapsedTime)
-	if (elapsedTime >= timeToWin):
+	if not GameSession.endless and elapsedTime >= timeToWin:
 		gameWin()
 	var newSpeedMultiplier = 1 + (elapsedTime / speedIncreaseConstant)
 	var newFrequencyMultiplier = 1 + (elapsedTime / frequencyIncreaseConstant)
@@ -66,6 +68,11 @@ func _process(delta: float) -> void:
 	for idx in scrolling_y.size():
 		var entry = scrolling_y[idx]
 		entry.get_active_material(0).uv1_offset.y -= delta
+	
+	if GameSession.endless:
+		# award points based on fraction of bees alive and speed
+		var swarmFraction : float = float(aliveBees) / float(beeControlNode.max_bee_count)
+		gameUINode.addScore(100.0 * spawnerNode.speedMultiplier * (0.5 + 0.5 * swarmFraction) * delta)
 
 
 func _on_bee_controller_bee_died(aliveBeeCount) -> void:
@@ -82,6 +89,11 @@ func gameWin():
 	queue_free()
 
 func gameOver() -> void:
+	if GameSession.endless:
+		GameSession.endless_score = int(gameUINode.score)
+		GameSession.endless_score_fmt = gameUINode.format_with_commas(int(gameUINode.score))
+		GameSession.endless_time = elapsedTime
+	
 	var sceneInstance : EndScreen= preload("res://scenes/game_over.tscn").instantiate() 
 	get_tree().root.add_child(sceneInstance)
 	queue_free()

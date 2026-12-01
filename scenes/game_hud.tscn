@@ -40,11 +40,24 @@ script = ExtResource("1_n64bn")
 layout_mode = 2
 alignment = 1
 
-[node name="BeeCount" type="Label" parent="VBoxContainer" unique_id=379254389]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=654791583]
 layout_mode = 2
+alignment = 1
+
+[node name="EndlessScore" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1830092467]
+layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 0
-text = "Bees Remaining: "
+text = "Score: 0"
 label_settings = SubResource("LabelSettings_dho0j")
+
+[node name="BeeCount" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=379254389]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "100 bees alive"
+label_settings = SubResource("LabelSettings_dho0j")
+horizontal_alignment = 2
 
 [node name="Control" type="Control" parent="VBoxContainer" unique_id=959076459]
 layout_mode = 2
