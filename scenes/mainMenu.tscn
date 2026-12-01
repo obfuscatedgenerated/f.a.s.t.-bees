@@ -61,6 +61,8 @@ offset_left = 526.0
 offset_top = 65.0
 offset_right = -477.0
 offset_bottom = -451.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(0.7176471, 0.5411765, 0.1254902, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 50
@@ -80,6 +82,8 @@ offset_left = 512.0
 offset_top = 132.0
 offset_right = -491.0
 offset_bottom = -384.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(0.7176471, 0.5411765, 0.1254902, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
@@ -90,24 +94,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Sprite2D" type="TextureRect" parent="Splash" unique_id=1656164018]
-light_mask = 524288
-visibility_layer = 524288
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 554.00006
-offset_top = 340.99997
-offset_right = -25.0
-offset_bottom = 145.0
-grow_horizontal = 2
-grow_vertical = 2
-rotation = -0.5184784
-scale = Vector2(0.99999994, 0.99999994)
-texture = ExtResource("2_3d1i7")
-
-[node name="Sprite2D2" type="TextureRect" parent="Splash" unique_id=1312561960]
+[node name="LeftBee" type="TextureRect" parent="Splash" unique_id=1312561960]
 light_mask = 524288
 visibility_layer = 524288
 layout_mode = 1
@@ -124,6 +111,23 @@ rotation = 0.86852914
 scale = Vector2(0.9999998, 0.9999998)
 texture = ExtResource("2_3d1i7")
 
+[node name="RightBee" type="TextureRect" parent="Splash" unique_id=1656164018]
+light_mask = 524288
+visibility_layer = 524288
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 554.00006
+offset_top = 340.99997
+offset_right = -25.0
+offset_bottom = 145.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.5184784
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_3d1i7")
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1739308852]
 layout_mode = 1
 anchors_preset = 15
@@ -133,14 +137,21 @@ offset_left = 476.0
 offset_top = 268.0
 offset_right = -459.0
 offset_bottom = -163.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=941093442]
 layout_mode = 2
 text = "Play"
 
+[node name="EndlessButton" type="Button" parent="VBoxContainer" unique_id=395553657]
+layout_mode = 2
+disabled = true
+text = "Play endless mode"
+
 [node name="HelpButton" type="Button" parent="VBoxContainer" unique_id=1520616063]
 layout_mode = 2
-text = "How to Play"
+text = "How to play"
 
 [node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=846458057]
 layout_mode = 2
@@ -251,5 +262,6 @@ stream = ExtResource("5_clbkb")
 autoplay = true
 
 [connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play"]
+[connection signal="pressed" from="VBoxContainer/EndlessButton" to="." method="_on_play" binds= [true]]
 [connection signal="pressed" from="VBoxContainer/HelpButton" to="." method="_on_help"]
 [connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit"]

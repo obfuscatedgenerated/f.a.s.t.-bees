@@ -48,6 +48,15 @@ grow_vertical = 2
 texture = ExtResource("3_oueg3")
 stretch_mode = 5
 
+[node name="EndlessJustUnlocked" type="Label" parent="TextureRect2" unique_id=1114508558]
+visible = false
+layout_mode = 0
+offset_left = 866.0
+offset_top = 149.0
+offset_right = 1053.0
+offset_bottom = 172.0
+text = "Endless mode unlocked!"
+
 [node name="Back" type="Button" parent="TextureRect2" unique_id=1146615292]
 layout_mode = 0
 offset_left = 800.0

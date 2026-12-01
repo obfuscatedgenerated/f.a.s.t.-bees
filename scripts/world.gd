@@ -74,6 +74,9 @@ func _on_bee_controller_bee_died(aliveBeeCount) -> void:
 
 func gameWin():
 	print(aliveBees)
+	if not SaveData.is_endless_unlocked():
+		GameSession.just_unlocked_endless = true
+	SaveData.unlock_endless()
 	var sceneInstance : EndScreen = preload("res://scenes/game_win.tscn").instantiate() 
 	get_tree().root.add_child(sceneInstance)
 	queue_free()

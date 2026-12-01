@@ -8,6 +8,11 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	var endless_label = get_node_or_null("TextureRect2/EndlessJustUnlocked")
+	if endless_label and GameSession.just_unlocked_endless:
+		endless_label.visible = true
+		GameSession.just_unlocked_endless = false
+	
 	headline.position = Vector2(1, 593.19)
 	var tween = get_tree().create_tween()
 	tween.tween_property(headline, "position", Vector2(1, 415), tweenDuration)

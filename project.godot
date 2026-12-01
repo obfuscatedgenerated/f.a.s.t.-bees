@@ -18,6 +18,8 @@ config/icon="uid://clgc54abaf6gs"
 [autoload]
 
 RenderScale="*uid://br78p8mmsmonc"
+SaveData="*uid://cjc5n3baacg7k"
+GameSession="*uid://dd7nehcrykxqd"
 
 [display]
 
