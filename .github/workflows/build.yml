@@ -3,6 +3,10 @@ name: Build
 on:
   pull_request:
   workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
 
 env:
   GODOT_VERSION: "4.7-stable"
@@ -47,33 +51,20 @@ jobs:
             -d "$templates_dir"
           rm /tmp/godot.zip /tmp/templates.tpz
 
-      # uses the real keystore if the secrets are set, otherwise a throwaway one so the
-      # apk still installs (but won't update over a build signed with a different key)
+      # throwaway key so the apk installs; it won't update over a previous build, uninstall first
       - name: Set up Android keystore
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_USER: ${{ secrets.ANDROID_KEYSTORE_USER }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           keystore_path="$RUNNER_TEMP/release.keystore"
-          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$keystore_path"
-            keystore_user="$ANDROID_KEYSTORE_USER"
-            keystore_password="$ANDROID_KEYSTORE_PASSWORD"
-          else
-            echo "::warning::No Android keystore secret set, signing with a throwaway key"
-            keystore_user="fastbees"
-            keystore_password="$(openssl rand -hex 16)"
-            keytool -genkeypair -v \
-              -keystore "$keystore_path" \
-              -alias "$keystore_user" \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass "$keystore_password" -keypass "$keystore_password" \
-              -dname "CN=F.A.S.T. Bees CI"
-          fi
+          keystore_password="$(openssl rand -hex 16)"
+          keytool -genkeypair \
+            -keystore "$keystore_path" \
+            -alias fastbees \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$keystore_password" -keypass "$keystore_password" \
+            -dname "CN=F.A.S.T. Bees CI"
           echo "::add-mask::$keystore_password"
           echo "GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$keystore_path" >> "$GITHUB_ENV"
-          echo "GODOT_ANDROID_KEYSTORE_RELEASE_USER=$keystore_user" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_RELEASE_USER=fastbees" >> "$GITHUB_ENV"
           echo "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=$keystore_password" >> "$GITHUB_ENV"
 
       - name: Import project
@@ -102,63 +93,59 @@ jobs:
           test -f build/android/FASTBees.apk
           test -d build/ios/FASTBees.xcodeproj
 
-      - name: Upload Windows x64 build
-        uses: actions/upload-artifact@v4
-        with:
-          name: FASTBees-windows-x64
-          path: build/windows
-
-      - name: Upload Windows ARM build
-        uses: actions/upload-artifact@v4
-        with:
-          name: FASTBees-windows-arm64
-          path: build/windows-arm
-
-      # tarred so the executable bit survives the artifact round trip
-      - name: Pack Linux builds
+      # one file per platform so artifacts upload unzipped and download as-is.
+      # linux and the ios project are tarred to keep the executable bit and symlinks
+      - name: Package
         run: |
-          tar -czf FASTBees-linux-x64.tar.gz -C build/linux .
-          tar -czf FASTBees-linux-arm64.tar.gz -C build/linux-arm .
+          mkdir dist
+          (cd build/windows && zip -qr ../../dist/FASTBees-windows-x64.zip .)
+          (cd build/windows-arm && zip -qr ../../dist/FASTBees-windows-arm64.zip .)
+          tar -czf dist/FASTBees-linux-x64.tar.gz -C build/linux .
+          tar -czf dist/FASTBees-linux-arm64.tar.gz -C build/linux-arm .
+          cp build/mac/FASTBees.zip dist/FASTBees-macos.zip
+          (cd build/web && zip -qr ../../dist/FASTBees-web.zip .)
+          cp build/android/FASTBees.apk dist/FASTBees-android.apk
+          tar -czf ios-project.tar.gz -C build ios
 
-      - name: Upload Linux x64 build
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: FASTBees-linux-x64
-          path: FASTBees-linux-x64.tar.gz
+          path: dist/FASTBees-windows-x64.zip
+          archive: false
 
-      - name: Upload Linux ARM64 build
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: FASTBees-linux-arm64
-          path: FASTBees-linux-arm64.tar.gz
+          path: dist/FASTBees-windows-arm64.zip
+          archive: false
 
-      - name: Upload macOS build
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: FASTBees-macos
-          path: build/mac/FASTBees.zip
+          path: dist/FASTBees-linux-x64.tar.gz
+          archive: false
 
-      - name: Upload Web build
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: FASTBees-web
-          path: build/web
+          path: dist/FASTBees-linux-arm64.tar.gz
+          archive: false
 
-      - name: Upload Android build
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: FASTBees-android
-          path: build/android/FASTBees.apk
+          path: dist/FASTBees-macos.zip
+          archive: false
 
-      # tarred so xcframework symlinks and permissions survive the artifact round trip
-      - name: Pack iOS Xcode project
-        run: tar -czf ios-project.tar.gz -C build ios
-
-      - name: Upload iOS Xcode project
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: ios-project
+          path: dist/FASTBees-web.zip
+          archive: false
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: dist/FASTBees-android.apk
+          archive: false
+
+      - uses: actions/upload-artifact@v7
+        with:
           path: ios-project.tar.gz
+          archive: false
           retention-days: 1
 
   ios:
@@ -167,9 +154,9 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Download iOS Xcode project
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
-          name: ios-project
+          name: ios-project.tar.gz
 
       - name: Unpack
         run: tar -xzf ios-project.tar.gz
@@ -195,10 +182,9 @@ jobs:
           test -n "$app_path"
           mkdir -p Payload
           cp -R "$app_path" Payload/
-          zip -qry FASTBees.ipa Payload
+          zip -qry FASTBees-ios.ipa Payload
 
-      - name: Upload .ipa
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: FASTBees-ios
-          path: FASTBees.ipa
+          path: FASTBees-ios.ipa
+          archive: false

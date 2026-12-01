@@ -1,0 +1,78 @@
+name: Release to itch
+
+on:
+  push:
+    tags:
+      - "v*"
+  # re-run a release by picking the tag under "Use workflow from"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: itch-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  publish:
+    name: Push to itch.io
+    needs: build
+    runs-on: ubuntu-latest
+    # holds BUTLER_API_KEY; only runs on v* tags and waits for approval
+    environment: itch
+    env:
+      ITCH_TARGET: jolliepete/fast-bees
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+    steps:
+      - name: Check this is a tag
+        if: github.ref_type != 'tag'
+        run: |
+          echo "::error::Releases must be run from a v* tag"
+          exit 1
+
+      - name: Download builds
+        uses: actions/download-artifact@v8
+        with:
+          pattern: FASTBees-*
+          path: downloads
+          merge-multiple: true
+
+      - name: Install butler
+        run: |
+          curl -fsSL -o /tmp/butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          mkdir -p ~/butler
+          unzip -q /tmp/butler.zip -d ~/butler
+          chmod +x ~/butler/butler
+          ~/butler/butler -V
+
+      # butler pushes folders or .zip files. single files go in their own folder so the
+      # apk/ipa get uploaded as-is, and linux is untarred so butler sees the executable bit
+      - name: Prepare uploads
+        run: |
+          find_build() { find downloads -type f -name "$1" | head -n 1; }
+          mkdir -p push/linux-x64 push/linux-arm64 push/android push/ios
+          tar -xzf "$(find_build 'FASTBees-linux-x64.tar.gz')" -C push/linux-x64
+          tar -xzf "$(find_build 'FASTBees-linux-arm64.tar.gz')" -C push/linux-arm64
+          cp "$(find_build 'FASTBees-android.apk')" push/android/FASTBees.apk
+          cp "$(find_build 'FASTBees-ios.ipa')" push/ios/FASTBees.ipa
+          cp "$(find_build 'FASTBees-windows-x64.zip')" push/windows-x64.zip
+          cp "$(find_build 'FASTBees-windows-arm64.zip')" push/windows-arm64.zip
+          cp "$(find_build 'FASTBees-macos.zip')" push/mac.zip
+          cp "$(find_build 'FASTBees-web.zip')" push/web.zip
+
+      - name: Push
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          push() { ~/butler/butler push "$1" "${ITCH_TARGET}:$2" --userversion "$version"; }
+          push push/windows-x64.zip windows-x64
+          push push/windows-arm64.zip windows-arm64
+          push push/linux-x64 linux-x64
+          push push/linux-arm64 linux-arm64
+          push push/mac.zip mac
+          push push/android android
+          push push/ios ios
+          push push/web.zip web
