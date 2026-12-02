@@ -21,6 +21,9 @@ signal gameOver
 @export var acceleration: float = 8.0
 @export var swarm_max_db: float = -6.0
 
+## How much faster bees can change velocity when moving away from their spot (stops them swinging past the mouse)
+@export var braking_multiplier: float = 1.25
+
 @onready var sound_origin = $SoundOrigin
 @onready var small_swarm_audio: AudioStreamPlayer3D = $SoundOrigin/SmallSwarm
 @onready var large_swarm_audio: AudioStreamPlayer3D = $SoundOrigin/LargeSwarm
@@ -124,9 +127,13 @@ func _physics_process(delta: float) -> void:
 		var separation = _get_separation(i)
 		max_buzz_speed += separation * separation_strength
 
+		# moving away from where it wants to go means it overshot, so brake harder
+		var bee_acceleration = acceleration
+		if velocities[i].dot(max_buzz_speed) < 0.0:
+			bee_acceleration *= braking_multiplier
 		velocities[i] = velocities[i].move_toward(
 			max_buzz_speed,
-			acceleration * delta
+			bee_acceleration * delta
 		)
 
 		bee.moveBee(velocities[i])
