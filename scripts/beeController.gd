@@ -22,7 +22,7 @@ signal gameOver
 @export var swarm_max_db: float = -6.0
 
 ## How much faster bees can change velocity when moving away from their spot (stops them swinging past the mouse)
-@export var braking_multiplier: float = 1.25
+@export var braking_multiplier: float = 1.2
 
 @onready var sound_origin = $SoundOrigin
 @onready var small_swarm_audio: AudioStreamPlayer3D = $SoundOrigin/SmallSwarm
