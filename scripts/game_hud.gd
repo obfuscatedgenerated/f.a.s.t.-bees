@@ -17,7 +17,11 @@ func setMaxTime(newVal : float):
 
 func setBeesRemaining(newVal : int):
 	beesRemaining = newVal
-	labelNode.text = "%s bees alive" % beesRemaining
+	
+	if beesRemaining == 1:
+		labelNode.text = "1 bee alive"
+	else:
+		labelNode.text = "%s bees alive" % beesRemaining
 
 func setTimer(newVal : float):
 	elapsedTime = newVal
