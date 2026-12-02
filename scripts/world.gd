@@ -17,6 +17,12 @@ extends Node3D
 ## Seconds to close ~63% of the gap between start and max
 @export var aimChanceTimeConstant : float = 30.0
 
+@export_group("Endless Chase")
+## Seconds for Andrei to close ~63% of the remaining gap to andreiEndDistance in endless
+@export var endlessChaseTimeConstant : float = 120.0
+
+var andreiStartZ : float
+
 var zPos : float = 0.0
 var elapsedTime : float = 0.0
 
@@ -41,6 +47,7 @@ func _ready() -> void:
 	aliveBees = beeControlNode.max_bee_count
 	zPos = beeControlNode.z_plane
 	
+	andreiStartZ = $Andrei.global_position.z
 	if not GameSession.endless:
 		var andreiTween = get_tree().create_tween()
 		andreiTween.tween_property($Andrei, "global_position", Vector3(0, 5, zPos + andreiEndDistance), timeToWin)
@@ -73,9 +80,16 @@ func _process(delta: float) -> void:
 		entry.get_active_material(0).uv1_offset.y -= delta
 	
 	if GameSession.endless:
-		# award points based on fraction of bees alive and speed
+		# andrei creeps towards andreiEndDistance but never reaches it
+		var minZ : float = zPos + andreiEndDistance
+		$Andrei.global_position.z = minZ + (andreiStartZ - minZ) * exp(-elapsedTime / endlessChaseTimeConstant)
+
+		# award points based on difficulty and fraction of bees alive
+		var startDistance : float = andreiStartZ - zPos
+		var currentDistance : float = $Andrei.global_position.z - zPos
+		var difficulty : float = spawnerNode.speedMultiplier * (startDistance / currentDistance)
 		var swarmFraction : float = float(aliveBees) / float(beeControlNode.max_bee_count)
-		gameUINode.addScore(100.0 * spawnerNode.speedMultiplier * (0.5 + 0.5 * swarmFraction) * delta)
+		gameUINode.addScore(100.0 * difficulty * (0.5 + 0.5 * swarmFraction) * delta)
 
 
 func _on_bee_controller_bee_died(aliveBeeCount) -> void:
