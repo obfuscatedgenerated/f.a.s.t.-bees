@@ -10,6 +10,6 @@ objectScale = Vector3(10, 10, 10)
 objectBaseRotDeg = Vector3(0, 180, 0)
 objectRandRotDegMinSpeed = Vector3(30, 30, 30)
 objectRandRotDegMaxSpeed = Vector3(50, 50, 50)
-speed = 1500.0
+speed = 3000.0
 safeZone = 0.5
 metadata/_custom_type_script = "uid://cht88q8q1vpnj"

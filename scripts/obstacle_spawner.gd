@@ -56,8 +56,7 @@ func spawn() -> void:
 	if (obstacle == null or possibleObstacles.is_empty()):
 		print("Obstacles not initialised in spawner correctly: cannot spawn")
 		return
-	var randomObstacleIndex : int = randi_range(0, possibleObstacles.size() - 1)
-	var obstacleDto = possibleObstacles[randomObstacleIndex]
+	var obstacleDto : ObstacleDTO = pick_weighted_obstacle()
 	var randomPos : Vector3 = get_random_position_in_area(obstacleDto.safeZone)
 	var obstacleInstance : Obstacle = obstacle.instantiate()
 	obstacleInstance.obstacleDto = obstacleDto
@@ -65,6 +64,20 @@ func spawn() -> void:
 	obstaclesNode.add_child(obstacleInstance)
 	obstacleInstance.global_position = randomPos + global_position
 	spawn_obstacle.emit()
+func pick_weighted_obstacle() -> ObstacleDTO:
+	var totalWeight : float = 0.0
+	for obstacleDto in possibleObstacles:
+		totalWeight += maxf(obstacleDto.spawnWeight, 0.0)
+	if totalWeight <= 0.0:
+		return possibleObstacles.pick_random()
+
+	var roll : float = randf() * totalWeight
+	for obstacleDto in possibleObstacles:
+		roll -= maxf(obstacleDto.spawnWeight, 0.0)
+		if roll < 0.0:
+			return obstacleDto
+	return possibleObstacles.back()
+
 func get_random_position_in_area(obstacleSize : float) -> Vector3:
 	if swarm != null and randf() < aimChance:
 		return get_aimed_position(obstacleSize)

@@ -18,7 +18,7 @@ signal gameOver
 @export var base_speed: float = 4
 @export var cursor_speed_boost: float = 8
 @export var max_speed: float = 12.0
-@export var acceleration: float = 6.0
+@export var acceleration: float = 8.0
 @export var swarm_max_db: float = -6.0
 
 @onready var sound_origin = $SoundOrigin

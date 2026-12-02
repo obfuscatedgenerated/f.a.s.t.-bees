@@ -8,7 +8,7 @@ var dead : bool = false
 
 @export_group("Wall Bounce")
 ## Speed a bee is flung away from a wall with, regardless of how gently it touched it
-@export var wall_bounce_speed : float = 6.0
+@export var wall_bounce_speed : float = 4.0
 ## How much of the bee's sideways speed (along the wall) survives the bounce
 @export_range(0.0, 1.0) var wall_slide_keep : float = 0.6
 

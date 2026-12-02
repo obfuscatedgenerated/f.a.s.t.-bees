@@ -168,6 +168,7 @@ clip_1/auto_advance = 0
 [node name="World" type="Node3D" unique_id=1720417999]
 script = ExtResource("1_4wyf3")
 timeToWin = 60.0
+andreiEndDistance = 10.0
 
 [node name="Corridor" type="Node3D" parent="." unique_id=1130057828]
 
@@ -233,6 +234,7 @@ shape = ExtResource("3_i7141")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 50)
 
 [node name="ObstacleSpawner" parent="Andrei" unique_id=342488868 instance=ExtResource("1_nnsk1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.24549866)
 timeBetweenSpawns = 2.5
 possibleObstacles = Array[ExtResource("7_q5onr")]([ExtResource("12_dss4m"), ExtResource("13_7t5mc")])
 
@@ -249,7 +251,10 @@ camera = NodePath("../Camera3D")
 bee_scene = ExtResource("8_4mrxx")
 z_plane = -30.0
 max_bee_count = 100
-swarm_radius = 0.8
+swarm_radius = 0.6
+base_speed = 6.0
+cursor_speed_boost = 10.0
+max_speed = 16.0
 
 [node name="SoundOrigin" type="Node3D" parent="BeeController" unique_id=1129599629]
 

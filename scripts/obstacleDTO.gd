@@ -8,5 +8,5 @@ extends Resource
 @export var objectRandRotDegMaxSpeed : Vector3 = Vector3(0.0, 0.0, 0.0)
 @export var speed : float
 @export var safeZone: float
-
-# TODO randomiser weighting
+## Relative chance of being picked when spawning (2.0 = twice as likely as 1.0)
+@export var spawnWeight: float = 1.0

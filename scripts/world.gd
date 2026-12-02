@@ -13,16 +13,19 @@ extends Node3D
 ## Chance a throw is aimed at the swarm at the start of a run
 @export_range(0.0, 1.0) var aimChanceStart : float = 0.05
 ## Chance the curve approaches but never reaches, so it stays fair in endless too
-@export_range(0.0, 1.0) var aimChanceMax : float = 0.5
+@export_range(0.0, 1.0) var aimChanceMax : float = 0.35
 ## Seconds to close ~63% of the gap between start and max
 @export var aimChanceTimeConstant : float = 30.0
 
 var zPos : float = 0.0
 var elapsedTime : float = 0.0
-## Seconds for obstacle speed to go up by 1x
-@export var speedIncreaseConstant : float = 15.0
+
+## Seconds for obstacle speed to go up by 1x (note that the spawner gets closer via the andrei tween too!)
+@export var speedIncreaseConstant : float = 120.0
+## How far from the swarm Andrei stops at the end of the round (obstacles spawn from him, so this sets the final reaction time)
+@export var andreiEndDistance : float = 25.0
 ## Seconds for spawn rate to go up by 1x
-@export var frequencyIncreaseConstant : float = 10.0
+@export var frequencyIncreaseConstant : float = 20.0
 var aliveBees : int
 
 @onready var scrolling_y : Array[MeshInstance3D] = [$Corridor/Floor/Mesh, $Corridor/Cieling/Mesh]
@@ -40,7 +43,7 @@ func _ready() -> void:
 	
 	if not GameSession.endless:
 		var andreiTween = get_tree().create_tween()
-		andreiTween.tween_property($Andrei, "global_position", Vector3(0, 5, zPos + 2.5), timeToWin)
+		andreiTween.tween_property($Andrei, "global_position", Vector3(0, 5, zPos + andreiEndDistance), timeToWin)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
