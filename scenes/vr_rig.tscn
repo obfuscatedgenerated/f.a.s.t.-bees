@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://crm4odb8xonv0"]
+
+[node name="VRRig" type="XROrigin3D" unique_id=1468071121]
+world_scale = 3.5
+
+[node name="Camera" type="XRCamera3D" parent="." unique_id=467965284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="RController" type="XRController3D" parent="." unique_id=1620661553]
+tracker = &"right_hand"

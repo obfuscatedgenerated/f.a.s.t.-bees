@@ -147,9 +147,6 @@ vertex_color_use_as_albedo = true
 albedo_color = Color(0.98, 0.9460267, 0.90160006, 0.41568628)
 albedo_texture = SubResource("GradientTexture2D_37qwj")
 billboard_mode = 3
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_ts3gi"]
 material = SubResource("StandardMaterial3D_0nbtd")
