@@ -20,6 +20,9 @@ config/icon="uid://clgc54abaf6gs"
 RenderScale="*uid://br78p8mmsmonc"
 SaveData="*uid://cjc5n3baacg7k"
 GameSession="*uid://dd7nehcrykxqd"
+XRToolsUserSettings="*res://addons/godot-xr-tools/user_settings/user_settings.gd"
+XRToolsRumbleManager="*res://addons/godot-xr-tools/rumble/rumble_manager.gd"
+VRRig="*uid://crm4odb8xonv0"
 
 [display]
 
@@ -29,6 +32,10 @@ window/stretch/aspect="expand"
 [dotnet]
 
 project/assembly_name="F.A.S.T. Bees"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot-xr-tools/plugin.cfg")
 
 [filesystem]
 
@@ -56,6 +63,6 @@ environment/layer_4=""
 [xr]
 
 openxr/enabled=true
-openxr/reference_space=1
+openxr/reference_space=2
 openxr/startup_alert=false
 shaders/enabled=true

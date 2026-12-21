@@ -1,10 +1,23 @@
 [gd_scene format=3 uid="uid://crm4odb8xonv0"]
 
+[ext_resource type="Script" uid="uid://d1gw55khe67ax" path="res://scripts/vr_rig.gd" id="1_8r4bk"]
+[ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="2_8r4bk"]
+[ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="3_ytjkh"]
+
 [node name="VRRig" type="XROrigin3D" unique_id=1468071121]
-world_scale = 3.5
+script = ExtResource("1_8r4bk")
 
 [node name="Camera" type="XRCamera3D" parent="." unique_id=467965284]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
 
 [node name="RController" type="XRController3D" parent="." unique_id=1620661553]
 tracker = &"right_hand"
+
+[node name="FunctionPointer" parent="RController" unique_id=256239461 instance=ExtResource("2_8r4bk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.05, -0.1)
+
+[node name="MenuPanel" parent="." unique_id=166674382 instance=ExtResource("3_ytjkh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -5)
+screen_size = Vector2(5.6, 3.15)
+viewport_size = Vector2(1280, 720)
+transparent = 1
+scene_properties_keys = PackedStringArray()

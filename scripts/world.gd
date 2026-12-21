@@ -38,19 +38,13 @@ var aliveBees : int
 @onready var scrolling_x_pos : Array[MeshInstance3D] = [$"Corridor/L Wall/Mesh", $"Corridor/L Wall/ScurtingMesh"]
 @onready var scrolling_x_min : Array[MeshInstance3D] = [$"Corridor/R Wall/Mesh", $"Corridor/R Wall/ScurtingMesh"]
 
-var oxr := XRServer.find_interface("OpenXR")
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if oxr and oxr.is_initialized():
-		var vr_rig: XROrigin3D = preload("res://scenes/vr_rig.tscn").instantiate()
-		add_child(vr_rig)
-		vr_rig.global_transform = $Camera3D.global_transform
-		vr_rig.global_position.z += 8
-		vr_rig.global_position.y = 0
-		vr_rig.get_node("Camera").make_current()
-		get_viewport().use_xr = true
-		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	if VRRig.active:
+		VRRig.global_transform = $Camera3D.global_transform
+		VRRig.global_position.z += 8
+		VRRig.global_position.y = 0
+		VRRig.camera.make_current()
 	
 	spawnerNode.swarm = beeControlNode
 	gameUINode.setBeesRemaining(beeControlNode.max_bee_count)
